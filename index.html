@@ -221,29 +221,55 @@
         }
 
         .hero .container {
-            max-width: 980px;
+            max-width: 1000px;
             display: grid;
-            grid-template-columns: 340px 1fr;
+            grid-template-columns: 360px 1fr;
             gap: 4rem;
             align-items: end;
         }
 
+        /* free-standing cut-out portrait, standing on the hero's bottom edge */
         .hero-photo {
+            position: relative;
             display: block;
-            width: 340px;
+            width: 360px;
             animation: fadeUp 0.8s ease both;
         }
 
+        /* soft studio light behind the head and shoulders (no edges, no shape) */
+        .hero-photo::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: -6%;
+            width: 150%;
+            aspect-ratio: 1;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(110,150,210,0.42) 0%, rgba(110,150,210,0.16) 38%, transparent 68%);
+            pointer-events: none;
+        }
+
+        /* the photo cuts off at the chest and shoulders, so the bottom and the
+           outer edges fade into the background instead of ending in hard lines */
         .profile-img {
+            position: relative;
             display: block;
             width: 100%;
             height: auto;
+            -webkit-mask-image:
+                linear-gradient(to bottom, #000 70%, transparent 100%),
+                linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+            -webkit-mask-composite: source-in;
+            mask-image:
+                linear-gradient(to bottom, #000 70%, transparent 100%),
+                linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+            mask-composite: intersect;
         }
 
         .hero-text {
             align-self: center;
             min-width: 0;
-            padding-bottom: 2rem;
+            padding-bottom: 2.5rem;
             animation: fadeUp 0.8s 0.1s ease both;
         }
 
@@ -852,9 +878,9 @@
            ============================================ */
         @media (max-width: 860px) {
             .hero { padding-top: 100px; text-align: center; }
-            .hero .container { grid-template-columns: 1fr; gap: 2rem; justify-items: center; }
+            .hero .container { grid-template-columns: 1fr; gap: 1.5rem; justify-items: center; }
             .hero-text { order: -1; padding-bottom: 0; }
-            .hero-photo { width: 240px; }
+            .hero-photo { width: 260px; }
             .hero .tagline { margin-left: auto; margin-right: auto; }
             .hero .cta-buttons { justify-content: center; }
         }
