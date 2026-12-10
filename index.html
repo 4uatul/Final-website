@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atul Bhardwaj | Cloud &amp; AI Solutions</title>
-    <meta name="description" content="Atul Bhardwaj builds cloud &amp; AI solutions on AWS, from customer discovery to production. MS in Computer Science (Seattle University), 4x AWS Certified including Solutions Architect &ndash; Associate. Open to Solutions Architect, pre-sales, technical consulting and AI analytics roles.">
+    <title>Atul Bhardwaj | Solutions Architect at AWS</title>
+    <meta name="description" content="Atul Bhardwaj: Solutions Architect at AWS from January 2027, based in Seattle. Projects, talks and how to reach me.">
     <link rel="canonical" href="https://atulbhardwaj.com/">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://atulbhardwaj.com/">
-    <meta property="og:title" content="Atul Bhardwaj | Cloud &amp; AI Solutions">
-    <meta property="og:description" content="Cloud &amp; AI solutions on AWS. MS in Computer Science (Seattle University), 4x AWS Certified including Solutions Architect &ndash; Associate. Open to Solutions Architect, pre-sales, technical consulting and AI analytics roles.">
-    <meta property="og:image" content="https://atulbhardwaj.com/og-image.jpg?v=2">
+    <meta property="og:title" content="Atul Bhardwaj | Solutions Architect at AWS">
+    <meta property="og:description" content="Solutions Architect at AWS from January 2027, based in Seattle. Projects, talks and how to reach me.">
+    <meta property="og:image" content="https://atulbhardwaj.com/og-image.jpg?v=4">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Atul Bhardwaj, Cloud &amp; AI Solutions, 4x AWS Certified">
+    <meta property="og:image:alt" content="Atul Bhardwaj, Solutions Architect at AWS, 4x AWS Certified">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Atul Bhardwaj | Cloud &amp; AI Solutions">
-    <meta name="twitter:description" content="Cloud &amp; AI solutions on AWS. MS in Computer Science (Seattle University), 4x AWS Certified including Solutions Architect &ndash; Associate. Open to Solutions Architect, pre-sales, technical consulting and AI analytics roles.">
-    <meta name="twitter:image" content="https://atulbhardwaj.com/og-image.jpg?v=2">
+    <meta name="twitter:title" content="Atul Bhardwaj | Solutions Architect at AWS">
+    <meta name="twitter:description" content="Solutions Architect at AWS from January 2027, based in Seattle. Projects, talks and how to reach me.">
+    <meta name="twitter:image" content="https://atulbhardwaj.com/og-image.jpg?v=4">
 
     <link rel="icon" href="favicon.ico" sizes="48x48">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -39,8 +39,9 @@
         "name": "Atul Bhardwaj",
         "url": "https://atulbhardwaj.com/",
         "image": "https://atulbhardwaj.com/profile.jpg",
-        "jobTitle": "Cloud & AI Solutions",
-        "description": "Cloud and AI solutions on AWS, from customer discovery to production. Open to Solutions Architect, pre-sales, technical consulting and AI analytics roles.",
+        "jobTitle": "Solutions Architect",
+        "worksFor": { "@type": "Organization", "name": "Amazon Web Services", "url": "https://aws.amazon.com/" },
+        "description": "Solutions Architect at AWS from January 2027, based in Seattle.",
         "email": "mailto:mail@atulbhardwaj.com",
         "sameAs": [
             "https://www.linkedin.com/in/atul1000",
@@ -214,210 +215,100 @@
            ============================================ */
         .hero {
             background: linear-gradient(145deg, var(--dark) 0%, #1e3a5f 100%);
-            padding: 130px 2rem 110px;
+            padding: 110px 2rem 0;
             color: #fff;
-            position: relative;
             overflow: hidden;
         }
 
-        .hero::after {
-            content: '';
-            position: absolute;
-            bottom: -1px;
-            left: 0;
-            right: 0;
-            height: 60px;
-            background: var(--surface);
-            clip-path: ellipse(55% 100% at 50% 100%);
-        }
-
         .hero .container {
-            position: relative;
-            max-width: 1200px;
+            max-width: 980px;
             display: grid;
-            grid-template-columns: 460px 1fr;
-            grid-template-areas: "photo text" "certs text";
-            gap: 2.2rem 4rem;
-            align-items: center;
+            grid-template-columns: 340px 1fr;
+            gap: 4rem;
+            align-items: end;
         }
 
         .hero-photo {
-            grid-area: photo;
-            align-self: end;
-            margin: 0;
+            display: block;
+            width: 340px;
             animation: fadeUp 0.8s ease both;
         }
 
         .profile-img {
             display: block;
-            width: 420px;
-            max-width: 100%;
+            width: 100%;
             height: auto;
-            aspect-ratio: 1;
-            margin: 0 auto;
-            object-fit: cover;
-            object-position: center 15%;
-            border-radius: 50%;
-            border: 6px solid rgba(255,255,255,0.22);
-            box-shadow: 0 0 0 20px rgba(37,99,235,0.28), 0 24px 48px rgba(0,0,0,0.35);
         }
 
-        .hero-text { grid-area: text; min-width: 0; animation: fadeUp 0.8s 0.1s ease both; }
-
-        .hero-role {
-            font-size: 1.6rem;
-            font-weight: 600;
-            color: #38bdf8;
-            letter-spacing: -0.3px;
-            margin-top: 0.3rem;
+        .hero-text {
+            align-self: center;
+            min-width: 0;
+            padding-bottom: 2rem;
+            animation: fadeUp 0.8s 0.1s ease both;
         }
 
         .hero h1 {
-            font-size: 3.4rem;
+            font-size: 3.2rem;
             font-weight: 800;
             letter-spacing: -1.5px;
             line-height: 1.1;
         }
 
+        .hero-role {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #38bdf8;
+            letter-spacing: -0.2px;
+            margin-top: 0.4rem;
+        }
+
         .hero .tagline {
-            font-size: 1.15rem;
-            color: rgba(255,255,255,0.82);
-            margin: 0.9rem 0 1.2rem;
-            max-width: 620px;
-        }
-
-        .hero-proof {
-            list-style: none;
-            margin: 0 0 1.4rem;
-            max-width: 640px;
-        }
-
-        .hero-proof li {
-            position: relative;
-            padding-left: 1.2rem;
-            margin-bottom: 0.3rem;
-            font-size: 0.97rem;
-            line-height: 1.55;
-            color: rgba(255,255,255,0.72);
-        }
-
-        .hero-proof li::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0.62em;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--blue-mid);
-        }
-
-        .hero-proof strong { color: #7dd3fc; font-weight: 600; }
-
-        .hero-certs {
-            grid-area: certs;
-            align-self: start;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.7rem;
-            animation: fadeUp 0.8s 0.2s ease both;
-        }
-
-        .hero-certs-badges {
-            display: flex;
-            gap: 0.6rem;
-        }
-
-        .hero-certs-badges a {
-            display: block;
-            line-height: 0;
-            transition: transform 0.2s ease;
-        }
-
-        .hero-certs-badges a:hover { transform: translateY(-3px); }
-
-        .hero-certs-label {
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
+            font-size: 1.1rem;
+            line-height: 1.7;
             color: rgba(255,255,255,0.75);
-            text-decoration: none;
-            transition: color 0.2s;
+            margin: 1rem 0 1.75rem;
+            max-width: 560px;
+            text-wrap: balance;
         }
-
-        .hero-certs-label:hover { color: #38bdf8; }
-
-        .hero-certs img {
-            width: 76px;
-            height: 76px;
-            object-fit: contain;
-        }
-
-        .hero-open {
-            font-size: 0.92rem;
-            line-height: 1.55;
-            color: rgba(255,255,255,0.75);
-            margin-bottom: 1.6rem;
-        }
-
-        .hero-open span {
-            display: block;
-            font-size: 0.82rem;
-            color: rgba(255,255,255,0.55);
-        }
-
-        .hero-open strong { color: #38bdf8; font-weight: 600; }
 
         .hero .cta-buttons {
             display: flex;
-            gap: 1rem;
+            gap: 0.75rem;
             flex-wrap: wrap;
         }
 
         .btn {
-            padding: 0.75rem 1.8rem;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-decoration: none;
             display: inline-block;
-            transition: all 0.25s ease;
+            padding: 0.7rem 1.5rem;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s, border-color 0.2s;
         }
 
-        .btn-primary {
-            background: linear-gradient(135deg, var(--blue), var(--blue-mid));
-            color: #fff;
-            box-shadow: 0 4px 14px rgba(37,99,235,0.4);
-        }
-
-        .btn-primary:hover {
-            box-shadow: 0 8px 22px rgba(37,99,235,0.5);
-            transform: translateY(-2px);
-        }
+        .btn-primary { background: var(--blue); color: #fff; }
+        .btn-primary:hover { background: #1d4ed8; }
 
         .btn-secondary {
-            background: transparent;
             color: #fff;
-            border: 2px solid rgba(255,255,255,0.35);
+            border-color: rgba(255,255,255,0.3);
         }
 
         .btn-secondary:hover {
-            border-color: #fff;
-            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.7);
+            background: rgba(255,255,255,0.06);
         }
 
         /* ============================================
            ABOUT
            ============================================ */
-        .about { background: var(--surface); }
+        .about { background: var(--card); }
 
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: start;
+        .about-text {
+            max-width: 680px;
+            margin: 0 auto;
         }
 
         .about-text p {
@@ -427,213 +318,79 @@
             line-height: 1.8;
         }
 
-        .about-text p strong { color: var(--text); font-weight: 600; }
+        .about-text p:last-of-type { margin-bottom: 0; }
 
-        .about-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
+        .about-certs {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem 1rem;
+            margin-top: 1.75rem;
         }
 
-        .stat-card {
-            position: relative;
-            overflow: hidden;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.4rem 1.2rem;
-            text-align: center;
-            box-shadow: var(--shadow-sm);
-            transition: box-shadow 0.2s, transform 0.2s;
+        .cert-badges { display: flex; gap: 0.4rem; }
+
+        .cert-badges a {
+            display: block;
+            line-height: 0;
+            transition: transform 0.2s ease;
         }
 
-        .stat-card:hover {
-            box-shadow: var(--shadow-md);
-            transform: translateY(-2px);
+        .cert-badges a:hover { transform: translateY(-2px); }
+
+        .cert-badges img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
         }
 
-        .stat-card .num {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--blue);
-            line-height: 1;
-            margin-bottom: 0.3rem;
-        }
-
-        .stat-card .label {
-            font-size: 0.85rem;
-            color: var(--muted);
-            font-weight: 500;
-        }
-
-        /* ============================================
-           EDUCATION
-           ============================================ */
-        .education { background: var(--card); }
-
-        .edu-timeline {
-            position: relative;
-            max-width: 680px;
-            margin: 0 auto;
-            padding-left: 2rem;
-        }
-
-        .edu-timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 6px;
-            bottom: 6px;
-            width: 2px;
-            background: linear-gradient(to bottom, var(--blue), transparent);
-        }
-
-        .edu-item {
-            position: relative;
-            padding: 0 0 2.5rem 2rem;
-        }
-
-        .edu-item:last-child { padding-bottom: 0; }
-
-        .edu-item::before {
-            content: '';
-            position: absolute;
-            left: -0.45rem;
-            top: 6px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--blue);
-            border: 2px solid var(--card);
-            box-shadow: 0 0 0 2px var(--blue);
-        }
-
-        .edu-item .degree {
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--text);
-            line-height: 1.4;
-            margin-bottom: 0.2rem;
-        }
-
-        .edu-item .school {
+        .certs-label {
             font-size: 0.9rem;
             font-weight: 600;
-            color: var(--blue);
-            margin-bottom: 0.2rem;
-        }
-
-        .edu-item .edu-meta {
-            font-size: 0.82rem;
             color: var(--muted);
-            margin-bottom: 0.6rem;
+            text-decoration: none;
+            transition: color 0.2s;
         }
 
-        .edu-item .courses {
-            font-size: 0.83rem;
-            color: var(--muted);
-            line-height: 1.6;
-        }
-
-        .edu-item .courses strong {
-            color: var(--text);
-            font-weight: 600;
-        }
+        .certs-label:hover { color: var(--blue); }
 
         /* ============================================
            EXPERIENCE
            ============================================ */
-        .experience { background: var(--card); }
+        .experience { background: var(--surface); }
 
-        .timeline {
-            position: relative;
+        .roles {
+            list-style: none;
             max-width: 680px;
             margin: 0 auto;
-            padding-left: 2rem;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 6px;
-            bottom: 6px;
-            width: 2px;
-            background: linear-gradient(to bottom, var(--blue), transparent);
-        }
-
-        .timeline-item {
-            position: relative;
-            padding: 0 0 2.5rem 2rem;
-        }
-
-        .timeline-item:last-child { padding-bottom: 0; }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -0.45rem;
-            top: 6px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--blue);
-            border: 2px solid var(--card);
-            box-shadow: 0 0 0 2px var(--blue);
-        }
-
-        .timeline-item .role {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 0.2rem;
-        }
-
-        .timeline-item .role-highlight {
-            display: inline-block;
-            margin-left: 0.35rem;
-            padding: 0.15rem 0.6rem;
-            border-radius: 20px;
-            background: var(--blue-light);
-            color: var(--blue);
-            font-size: 0.75rem;
-            font-weight: 600;
-            vertical-align: middle;
-        }
-
-        .timeline-item .org {
-            font-weight: 600;
-            color: var(--blue);
-            font-size: 0.92rem;
-        }
-
-        .timeline-item .date {
-            color: var(--muted);
-            font-size: 0.82rem;
-            margin: 0.2rem 0 0.75rem;
-        }
-
-        .timeline-item ul {
-            list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 0.4rem;
+            gap: 1.25rem;
         }
 
-        .timeline-item ul li {
-            color: var(--muted);
-            font-size: 0.9rem;
-            padding-left: 1.2rem;
-            position: relative;
-            line-height: 1.6;
+        .roles li {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: baseline;
+            column-gap: 1.5rem;
         }
 
-        .timeline-item ul li::before {
-            content: '›';
-            position: absolute;
-            left: 0;
-            color: var(--blue);
+        .role-name {
+            font-size: 1rem;
             font-weight: 700;
+            color: var(--text);
+        }
+
+        .role-date {
+            font-size: 0.85rem;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .role-org {
+            grid-column: 1 / -1;
+            font-size: 0.9rem;
+            color: var(--muted);
         }
 
         /* ============================================
@@ -641,37 +398,22 @@
            ============================================ */
         .projects { background: var(--surface); }
 
-        .project-category-label {
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: var(--blue);
-            border: 1px solid var(--blue-light);
-            background: var(--blue-light);
-            display: inline-block;
-            padding: 0.3rem 0.9rem;
-            border-radius: 30px;
-            margin: 2.5rem 0 1.25rem;
-        }
-
         .projects-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
         }
 
         .project-card {
             position: relative;
+            display: grid;
+            grid-template-rows: auto 1fr;
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: var(--radius);
             overflow: hidden;
             box-shadow: var(--shadow-sm);
-            transition: transform 0.15s ease-out, box-shadow 0.25s ease, border-color 0.25s ease;
-            display: grid;
-            grid-template-columns: 380px 1fr;
-            align-items: stretch;
+            transition: box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
         .project-card:hover {
@@ -683,13 +425,13 @@
             position: relative;
             display: block;
             width: 100%;
+            height: 200px;
             overflow: hidden;
-            height: 100%;
-            min-height: 280px;
             padding: 0;
             border: 0;
+            border-bottom: 1px solid var(--border);
             border-radius: 0;
-            background: none;
+            background: #fff;
             font: inherit;
             cursor: zoom-in;
         }
@@ -700,13 +442,6 @@
             object-fit: cover;
             object-position: center top;
             display: block;
-            border-right: 1px solid var(--border);
-        }
-
-        .project-content {
-            padding: 1.75rem 2rem;
-            display: flex;
-            flex-direction: column;
         }
 
         .img-zoom-hint {
@@ -727,145 +462,30 @@
         .project-img-wrap:hover .img-zoom-hint,
         .project-img-wrap:focus-visible .img-zoom-hint { background: var(--blue); }
 
-        .projects-featured .project-card { grid-template-columns: 440px 1fr; }
-
-        .projects-featured .project-img-wrap { background: #fff; }
-
-        .projects-featured .project-img-wrap img {
-            object-fit: contain;
-            object-position: center;
-        }
-
-        .projects-compact {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.25rem;
-        }
-
-        .projects-compact .project-card {
-            grid-template-columns: 1fr;
-            grid-template-rows: auto 1fr;
-        }
-
-        .projects-compact .project-img-wrap {
-            min-height: 0;
-            height: 170px;
-        }
-
-        .projects-compact .project-img-wrap img {
-            border-right: none;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .projects-compact .project-content { padding: 1.1rem 1.25rem 1.25rem; }
-        .projects-compact .project-content h3 { font-size: 1.02rem; }
-        .projects-compact .project-content p { font-size: 0.86rem; }
-        .projects-compact .project-bullets li { font-size: 0.82rem; }
-
-        .project-img-placeholder {
+        .project-content {
+            padding: 1.1rem 1.25rem 1.25rem;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            background: linear-gradient(145deg, var(--dark) 0%, #1e3a5f 100%);
-            color: rgba(255,255,255,0.85);
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: default;
-        }
-
-        .project-img-placeholder::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--blue-mid);
-            box-shadow: 0 0 0 4px rgba(14,165,233,0.25);
-        }
-
-        @media (max-width: 1000px) {
-            .projects-compact { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        @media (max-width: 768px) {
-            .project-card,
-            .projects-featured .project-card {
-                grid-template-columns: 1fr;
-            }
-            .project-img-wrap {
-                min-height: unset;
-                height: 210px;
-            }
-            .project-img-wrap img {
-                border-right: none;
-                border-bottom: 1px solid var(--border);
-            }
-            .projects-featured .project-img-wrap,
-            .projects-featured .project-img-wrap img { height: auto; }
-        }
-
-        @media (max-width: 600px) {
-            .projects-compact { grid-template-columns: 1fr; }
+            flex-direction: column;
         }
 
         .project-content h3 {
-            font-size: 1.2rem;
+            font-size: 1.05rem;
             font-weight: 700;
             color: var(--text);
-            margin-bottom: 0.3rem;
+            margin-bottom: 0.2rem;
             line-height: 1.4;
-        }
-
-        .project-date {
-            font-size: 0.82rem;
-            color: var(--muted);
-            margin-bottom: 0.7rem;
         }
 
         .project-content p {
             color: var(--muted);
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             line-height: 1.6;
-            margin-bottom: 0.9rem;
-        }
-
-        .project-bullets {
-            list-style: none;
-            margin-bottom: 1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
-        }
-
-        .project-bullets li {
-            color: var(--muted);
-            font-size: 0.88rem;
-            padding-left: 1.1rem;
-            position: relative;
-        }
-
-        .project-bullets li::before {
-            content: '›';
-            position: absolute;
-            left: 0;
-            color: var(--blue);
-            font-weight: 700;
-        }
-
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
             margin-bottom: 1rem;
         }
 
-        .tech-badge {
-            background: var(--blue-light);
-            color: var(--blue);
-            padding: 0.2rem 0.65rem;
-            border-radius: 20px;
-            font-size: 0.78rem;
-            font-weight: 600;
+        .project-content .project-date {
+            font-size: 0.8rem;
+            margin-bottom: 0.6rem;
         }
 
         .project-links {
@@ -887,280 +507,90 @@
 
         .project-link:hover { background: #1d4ed8; }
 
-        .project-card.wip {
-            grid-template-columns: 1fr;
-            border-style: dashed;
-        }
-
-        .project-status {
-            padding: 0.45rem 1.1rem;
-            background: var(--blue-light);
-            color: var(--blue);
-            border: 1px solid var(--blue-light);
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        .project-link-disabled {
-            padding: 0.45rem 1.1rem;
-            background: var(--surface);
-            color: var(--muted);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: default;
+        @media (max-width: 860px) {
+            .projects-grid { grid-template-columns: 1fr; }
+            .project-img-wrap { height: 220px; }
         }
 
         /* ============================================
-           SKILLS - toned down, compact tag grid
+           TALKS & WRITING
            ============================================ */
-        .skills { background: var(--card); }
+        .publications { background: var(--card); }
 
-        .skills-grid {
-            max-width: 720px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .skill-group {
-            display: flex;
-            align-items: baseline;
+        .talk-photos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
             gap: 1rem;
-            padding: 0.85rem 0;
-            border-bottom: 1px solid var(--border);
+            max-width: 960px;
+            margin: 0 auto 2.75rem;
         }
 
-        .skill-group:last-child {
-            border-bottom: none;
-        }
-
-        .skill-group-title {
-            flex-shrink: 0;
-            width: 160px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--blue);
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-        }
-
-        .skill-tag {
-            color: var(--muted);
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-
-        .skill-tag:not(:last-child)::after {
-            content: '·';
-            margin-left: 0.4rem;
-            color: var(--border);
-        }
-
-        /* ============================================
-           PUBLICATIONS
-           ============================================ */
-        .publications { background: var(--surface); }
-
-        .publications-list {
-            max-width: 680px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .pub-item {
-            padding: 1.1rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .pub-item:last-child { border-bottom: none; }
-
-        .pub-item h3 {
-            font-size: 0.97rem;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 0.3rem;
-            line-height: 1.4;
-        }
-
-        .pub-meta {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            margin-bottom: 0.4rem;
-            flex-wrap: wrap;
-        }
-
-        .pub-venue {
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--blue);
-        }
-
-        .pub-year {
-            font-size: 0.82rem;
-            color: var(--muted);
-        }
-
-        .pub-link {
-            font-size: 0.82rem;
-            color: var(--blue);
-            text-decoration: none;
-            font-weight: 600;
-            transition: color 0.2s;
-        }
-
-        .pub-link:hover { color: var(--blue-mid); }
-
-        .pub-item p {
-            color: var(--muted);
-            font-size: 0.85rem;
-            line-height: 1.6;
-        }
-
-        /* ============================================
-           CERTIFICATIONS
-           ============================================ */
-        .certifications { background: var(--card); }
-
-        .certs-grid {
-            display: flex;
-            justify-content: center;
-            gap: 2.5rem;
-            flex-wrap: wrap;
-        }
-
-        .cert-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 0.6rem;
-            position: relative;
-        }
-
-        .cert-badge-img {
-            width: 160px;
-            height: 160px;
-            object-fit: contain;
-            transition: transform 0.25s ease;
-        }
-
-        .cert-card:hover .cert-badge-img {
-            transform: translateY(-4px);
-        }
-
-        .cert-info h3 {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text);
-            line-height: 1.35;
-            max-width: 160px;
-        }
-
-        .cert-info .issuer { display: none; }
-
-        .cert-info .year {
-            font-size: 0.72rem;
-            color: var(--muted);
+        .talk-photos img {
             display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 3 / 2;
+            object-fit: cover;
+            border-radius: var(--radius);
+            transition: opacity 0.2s;
         }
 
-        .cert-link-icon {
-            position: absolute;
-            top: 0;
-            right: -8px;
-            width: 24px;
-            height: 24px;
-            background: rgba(37,99,235,0.7);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            font-size: 0.7rem;
-            color: #fff;
-            transition: background 0.2s;
-            z-index: 2;
+        .talk-photos a:hover img { opacity: 0.88; }
+
+        @media (max-width: 600px) {
+            .talk-photos { grid-template-columns: 1fr; margin-bottom: 2rem; }
+            .talk-photos a:not(:first-child) { display: none; }
         }
 
-        .cert-link-icon:hover {
-            background: var(--blue);
+        .talk-groups {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            max-width: 960px;
+            margin: 0 auto;
         }
 
-        /* ============================================
-           CERTIFICATIONS - grouped layout
-           ============================================ */
-        .cert-group-label {
+        .talk-group h3 {
             font-size: 0.75rem;
             font-weight: 700;
-            text-transform: uppercase;
             letter-spacing: 1.2px;
+            text-transform: uppercase;
             color: var(--muted);
-            margin: 2rem 0 0.85rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid var(--border);
+            margin-bottom: 1rem;
         }
 
-        .cert-group-label:first-of-type { margin-top: 0; }
-
-        .certs-grid-secondary { gap: 1.75rem; }
-
-        .certs-grid-secondary .cert-badge-img {
-            width: 96px;
-            height: 96px;
+        .talk-group ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
         }
 
-        .certs-grid-secondary .cert-info h3 {
-            font-size: 0.78rem;
-            max-width: 130px;
-        }
+        .talk-group li { line-height: 1.4; }
 
-        .cert-card.in-progress {
-            opacity: 0.65;
-        }
-
-        .cert-card .cert-status-badge {
-            display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 700;
-            background: #fef3c7;
-            color: #92400e;
-            border: 1px solid #fcd34d;
-            border-radius: 20px;
-            padding: 0.15rem 0.55rem;
-            margin-top: 0.3rem;
-        }
-
-        .credly-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            font-size: 0.88rem;
+        .talk-group a {
+            font-size: 0.97rem;
             font-weight: 600;
+            line-height: 1.4;
             color: var(--blue);
             text-decoration: none;
-            border: 1.5px solid var(--blue-light);
-            background: var(--blue-light);
-            padding: 0.45rem 1rem;
-            border-radius: 8px;
-            margin-top: 0.5rem;
-            transition: all 0.2s;
         }
 
-        .credly-link:hover {
-            background: var(--blue);
-            color: #fff;
-            border-color: var(--blue);
+        .talk-group a:hover {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .talk-group li span {
+            display: block;
+            margin-top: 0.1rem;
+            font-size: 0.87rem;
+            line-height: 1.5;
+            color: var(--muted);
+        }
+
+        @media (max-width: 860px) {
+            .talk-groups { grid-template-columns: 1fr; gap: 2rem; max-width: 520px; }
         }
 
         /* ============================================
@@ -1289,26 +719,22 @@
         .submit-btn {
             width: 100%;
             padding: 0.85rem;
-            background: linear-gradient(135deg, var(--blue), var(--blue-mid));
+            background: var(--blue);
             color: #fff;
             border: none;
             border-radius: 8px;
+            font-family: inherit;
             font-size: 0.95rem;
-            font-weight: 700;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.25s;
+            transition: background 0.2s;
         }
 
-        .submit-btn:hover {
-            background: linear-gradient(135deg, #1d4ed8, #0284c7);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(37,99,235,0.35);
-        }
+        .submit-btn:hover { background: #1d4ed8; }
+
         .submit-btn:disabled {
             opacity: 0.7;
             cursor: wait;
-            transform: none;
-            box-shadow: none;
         }
 
         .form-status {
@@ -1333,25 +759,6 @@
         }
 
         footer strong { color: rgba(255,255,255,0.8); }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin: 1rem 0;
-        }
-
-        .social-links a {
-            color: rgba(255,255,255,0.7);
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .social-links a:hover {
-            color: var(--blue-mid);
-        }
 
         /* ============================================
            ANIMATIONS
@@ -1443,14 +850,12 @@
         /* ============================================
            RESPONSIVE
            ============================================ */
-        @media (max-width: 960px) {
-            .hero { padding-top: 120px; text-align: center; }
-            .hero .container { grid-template-columns: 1fr; grid-template-areas: "photo" "text" "certs"; gap: 2rem; }
-            .hero-photo { width: 180px; margin: 0 auto; }
-            .hero-photo .profile-img { width: 180px; }
-            .profile-img { border-width: 4px; box-shadow: 0 0 0 10px rgba(37,99,235,0.28); }
-            .hero .tagline, .hero-proof { margin-left: auto; margin-right: auto; }
-            .hero-proof { text-align: left; }
+        @media (max-width: 860px) {
+            .hero { padding-top: 100px; text-align: center; }
+            .hero .container { grid-template-columns: 1fr; gap: 2rem; justify-items: center; }
+            .hero-text { order: -1; padding-bottom: 0; }
+            .hero-photo { width: 240px; }
+            .hero .tagline { margin-left: auto; margin-right: auto; }
             .hero .cta-buttons { justify-content: center; }
         }
 
@@ -1473,38 +878,14 @@
             nav ul.active { left: 0; }
 
             .hero h1 { font-size: 2.2rem; }
-            .hero-role { font-size: 1.25rem; }
+            .hero-role { font-size: 1.15rem; }
             .hero .tagline { font-size: 1rem; }
-
-            .about-grid { grid-template-columns: 1fr; }
-            .about-stats { grid-template-columns: 1fr 1fr; }
 
             .contact-layout { grid-template-columns: 1fr; }
 
             section { padding: 70px 1.25rem; }
             section > .container { padding: 0; }
             .hero { padding-left: 1.25rem; padding-right: 1.25rem; }
-
-            .skills-grid { grid-template-columns: 1fr; }
-
-            .timeline-item .role-highlight {
-                display: block;
-                width: fit-content;
-                margin: 0.4rem 0 0;
-                border-radius: 12px;
-            }
-
-            .hero-certs img { width: 60px; height: 60px; }
-
-            .certs-grid {
-                display: grid;
-                grid-template-columns: repeat(2, auto);
-                justify-content: center;
-                gap: 1.75rem 1.25rem;
-            }
-            .cert-badge-img { width: 120px; height: 120px; }
-            .cert-info h3 { font-size: 0.78rem; max-width: 130px; }
-            .certs-grid-secondary .cert-badge-img { width: 80px; height: 80px; }
         }
     </style>
 </head>
@@ -1519,12 +900,9 @@
             </div>
             <ul id="nav-menu">
                 <li><a href="#about">About</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#experience">Experience</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#publications">Publications</a></li>
-                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#talks">Talks &amp; Writing</a></li>
+                <li><a href="#experience">Experience</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </div>
@@ -1533,31 +911,17 @@
     <!-- HERO -->
     <section class="hero">
         <div class="container">
-            <figure class="hero-photo">
-                <img src="profile.jpg" alt="Atul Bhardwaj" class="profile-img" width="695" height="810" fetchpriority="high">
-            </figure>
-            <div class="hero-certs">
-                <div class="hero-certs-badges" aria-label="AWS certifications">
-                    <a href="https://www.credly.com/badges/da566c70-a6e6-4843-a0bb-b25d89c13474/public_url" target="_blank" title="Solutions Architect – Associate (verify on Credly)"><img src="saa.png" alt="AWS Certified Solutions Architect – Associate" width="320" height="320"></a>
-                    <a href="https://www.credly.com/badges/5b5cf9c1-0ce7-4aeb-a5f0-2a8adcff8483/public_url" target="_blank" title="Machine Learning Engineer – Associate (verify on Credly)"><img src="aws-certified-machine-learning-engineer-associate.png" alt="AWS Certified Machine Learning Engineer – Associate" width="600" height="600"></a>
-                    <a href="https://www.credly.com/badges/0b1933e0-8858-4f45-9eef-3116bca7cd09/public_url" target="_blank" title="Cloud Practitioner (verify on Credly)"><img src="ccp.png" alt="AWS Certified Cloud Practitioner" width="320" height="320"></a>
-                    <a href="https://www.credly.com/badges/714cc18b-8f49-4b77-8488-6942304041fb/public_url" target="_blank" title="AI Practitioner (verify on Credly)"><img src="aip.png" alt="AWS Certified AI Practitioner" width="320" height="320"></a>
-                </div>
-                <a href="#certifications" class="hero-certs-label">4x AWS Certified</a>
-            </div>
+            <picture class="hero-photo">
+                <source srcset="profile-cutout.avif" type="image/avif">
+                <img src="profile-cutout.png" alt="Atul Bhardwaj" class="profile-img" width="695" height="743" fetchpriority="high">
+            </picture>
             <div class="hero-text">
                 <h1>Atul Bhardwaj</h1>
-                <p class="hero-role">Cloud &amp; AI Solutions &middot; AWS</p>
-                <p class="tagline">I sit with the people who have the problem, work out what they actually need, then design and build it on AWS. Two of my builds ran in production at Seattle University.</p>
-                <ul class="hero-proof">
-                    <li><strong>Building:</strong> led discovery with 5 departments, then shipped their Bedrock assistant</li>
-                    <li><strong>Pitching:</strong> cold-emailed AWS VP Jeff Barr, won $10K for a 100+ person hackathon</li>
-                    <li><strong>Explaining:</strong> 1-to-many Bedrock and Serverless sessions for 30+ builders each</li>
-                </ul>
-                <p class="hero-open"><strong>Open to</strong> Solutions Architect &middot; Pre-sales / SE &middot; Technical Consultant &middot; AI Analytics<span>US work authorized &middot; no sponsorship needed until 2029</span></p>
+                <p class="hero-role" data-started="Solutions Architect at AWS">Incoming Solutions Architect at AWS</p>
+                <p class="tagline">I build things in the cloud and explain them in plain English.</p>
                 <div class="cta-buttons">
                     <a href="#contact" class="btn btn-primary">Contact me</a>
-                    <a href="Atul_Bhardwaj_Resume.pdf" class="btn btn-secondary" download>Download resume</a>
+                    <a href="https://www.linkedin.com/in/atul1000" target="_blank" class="btn btn-secondary">LinkedIn</a>
                 </div>
             </div>
         </div>
@@ -1570,114 +934,21 @@
                 <h2>About</h2>
             </div>
 
-            <div class="about-grid">
-                <div class="about-text">
-                    <p>
-                        I recently completed my CS master's at Seattle University, where I spent most of my time building on AWS. I have <strong>built and shipped two production AWS apps</strong>, a serverless RAG chatbot and a three-tier platform, both built to solve real problems for real users on campus.
-                    </p>
-                    <p>
-                        I led the AWS Cloud Club at SU, where I grew the community from <strong>13 to 90+ members</strong>, secured <strong>$10K in AWS credits</strong>, and co-hosted a 24-hour hackathon with UW after cold-emailing Jeff Barr. I like figuring out the right architecture for a problem, not just the most popular one.
-                    </p>
-                    <p>
-                        I'm <strong>4x AWS certified</strong>, including Solutions Architect &ndash; Associate and Machine Learning Engineer &ndash; Associate, and a BeSA Agentic AI graduate (Strands Agents SDK, Bedrock AgentCore, MCP). Next, I want a role where I'm in front of customers and also in the architecture: <strong>Solutions Architect, pre-sales / Solutions Engineer, technical consulting or AI analytics</strong>. I'm on STEM OPT through mid-2029.
-                    </p>
-                </div>
-                <div class="about-stats">
-                    <div class="stat-card">
-                        <div class="num">4x</div>
-                        <div class="label">AWS Certified</div>
+            <div class="about-text">
+                <p>
+                    I finished my CS master's at Seattle University in 2026. I spent most of my time there building on AWS, led the AWS Cloud Club, and co-hosted a 24-hour hackathon with UW after cold-emailing Jeff Barr.
+                </p>
+                <p>
+                    <span data-started="In January 2027 I joined">In January 2027 I'm joining</span> AWS as a Solutions Architect. I like figuring out the right architecture for a problem, not just the most popular one.
+                </p>
+                <div class="about-certs">
+                    <div class="cert-badges" aria-label="AWS certifications">
+                        <a href="https://www.credly.com/badges/da566c70-a6e6-4843-a0bb-b25d89c13474/public_url" target="_blank" title="Solutions Architect – Associate (verify on Credly)"><img src="saa.png" alt="AWS Certified Solutions Architect – Associate" width="320" height="320"></a>
+                        <a href="https://www.credly.com/badges/5b5cf9c1-0ce7-4aeb-a5f0-2a8adcff8483/public_url" target="_blank" title="Machine Learning Engineer – Associate (verify on Credly)"><img src="aws-certified-machine-learning-engineer-associate.png" alt="AWS Certified Machine Learning Engineer – Associate" width="600" height="600"></a>
+                        <a href="https://www.credly.com/badges/0b1933e0-8858-4f45-9eef-3116bca7cd09/public_url" target="_blank" title="Cloud Practitioner (verify on Credly)"><img src="ccp.png" alt="AWS Certified Cloud Practitioner" width="320" height="320"></a>
+                        <a href="https://www.credly.com/badges/714cc18b-8f49-4b77-8488-6942304041fb/public_url" target="_blank" title="AI Practitioner (verify on Credly)"><img src="aip.png" alt="AWS Certified AI Practitioner" width="320" height="320"></a>
                     </div>
-                    <div class="stat-card">
-                        <div class="num">~$350</div>
-                        <div class="label">Saved Monthly on AWS</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="num">2</div>
-                        <div class="label">AWS Apps Shipped</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="num">90+</div>
-                        <div class="label">Cloud Club Members</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- EDUCATION -->
-    <section id="education" class="education">
-        <div class="container">
-            <div class="section-header">
-                <h2>Education</h2>
-            </div>
-
-            <div class="edu-timeline">
-                <div class="edu-item">
-                    <div class="degree">Masters in Computer Science (Data Science Specialization)</div>
-                    <div class="school">Seattle University</div>
-                    <div class="edu-meta">GPA 3.6 &nbsp;·&nbsp; Graduated Jun 2026 &nbsp;·&nbsp; Seattle, WA</div>
-                    <div class="courses">
-                        <strong>Courses:</strong> Artificial Intelligence, Machine Learning, Data Science,
-                        Big Data Analytics, Visual Analytics, LLM
-                    </div>
-                </div>
-
-                <div class="edu-item">
-                    <div class="degree">Bachelor of Technology in Computer Science Engineering</div>
-                    <div class="school">Maharshi Dayanand University</div>
-                    
-
-                    <div class="edu-meta">GPA 3.5 &nbsp;·&nbsp; Aug 2020 – May 2024 &nbsp;·&nbsp; Delhi, India</div>
-                    <div class="courses">
-                        <strong>Activities:</strong> Data Science Club Captain, led 100+ members, organized webinars,
-                        guest speaker sessions, and coding competitions
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience" class="experience">
-        <div class="container">
-            <div class="section-header">
-                <h2>Experience</h2>
-            </div>
-
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="role">Cloud Solutions Lead</div>
-                    <div class="org">AWS Student Builder Groups, Seattle University</div>
-                    <div class="date">Jan 2026 – Jun 2026 · Seattle, WA</div>
-                    <ul>
-                        <li>Pitched AWS VP Jeff Barr directly and secured $10K in AWS credits for AWS Hackathon 2026; designed three tracks (Build with Bedrock, Serverless Solutions, Cloud for Good) and ran a prep workshop for each, drawing 100+ participants and 20+ final projects.</li>
-                        <li>Grew the club from 13 to 90+ members in 6 months by building technical programming from scratch (6+ events) and recruiting external AWS speakers through LinkedIn outreach.</li>
-                        <li>Evangelized AWS in 1-to-many technical sessions on Bedrock and Serverless (30+ builders each), advising attendees on scalable, cost-effective architectures with Lost &amp; Found @ SU as the live demo.</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="role">Operations Technician <span class="role-highlight">Built the department's Bedrock RAG assistant</span></div>
-                    <div class="org">Campus Services, Seattle University</div>
-                    <div class="date">Oct 2024 – Jun 2026 · Seattle, WA</div>
-                    <ul>
-                        <li>Led discovery with 5 campus departments on why the same questions kept reaching staff, then translated their feedback into business and technical requirements for a self-service RAG assistant that took 20+ routine questions a day off staff.</li>
-                        <li>Architected that assistant fully serverless on Amazon Bedrock (Lambda, API Gateway, CloudFront, Titan Embeddings V2), migrating 53 SharePoint pages into a knowledge base; chose S3 Vectors over OpenSearch to save ~$350/month.</li>
-                        <li>Worked with 50+ customers a week as the official point of contact for technical issues: diagnosed problems on-site, owned each Jira ticket through resolution, coordinated fixes across campus teams, and trained new hires.</li>
-                        <li>Analyzed 100K+ rows of parking and transit data alongside stakeholder feedback in Python and Tableau, identifying 7 underused plans (4 parking, 3 transit) that leadership approved retiring.</li>
-                        <li>Found a manual bottleneck in ID card fulfillment (staff hand-sorting 200+ cards per batch) and rewrote the Entrust batch SQL to auto-sort at query time, eliminating the manual step entirely.</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="role">Data Solutions Lead</div>
-                    <div class="org">Statistics Without Borders (Volunteer)</div>
-                    <div class="date">Sep 2025 – Apr 2026 · Remote</div>
-                    <ul>
-                        <li>Technical lead across 7 teams (14 contributors, 14+ datasets) for an external client focused on Asian women in sport in Europe; ran weekly syncs and turned recurring data quality issues into shared standards that non-technical leadership adopted.</li>
-                        <li>Moved 14 contributors from email file exchanges to GitHub (120+ commits, 7 repos) and wrote onboarding docs that got non-technical members committing within a week.</li>
-                    </ul>
+                    <a href="https://www.credly.com/users/atul_bhardwaj" target="_blank" class="certs-label">4x AWS Certified</a>
                 </div>
             </div>
         </div>
@@ -1690,28 +961,13 @@
                 <h2>Projects</h2>
             </div>
 
-            <!-- Production systems -->
-            <div class="project-category-label">Production systems</div>
-            <div class="projects-grid projects-featured">
+            <div class="projects-grid">
                 <div class="project-card">
                     <button type="button" class="project-img-wrap" aria-label="Enlarge image: SUChatBot - Campus Services RAG Chatbot"><img src="suchatbot.jpg" alt="SUChatBot - Campus Services RAG Chatbot" width="720" height="900" loading="lazy"><span class="img-zoom-hint">⤢ View architecture</span></button>
                     <div class="project-content">
                         <h3>SUChatBot: Campus RAG Chatbot</h3>
                         <p class="project-date">May 2026</p>
-                        <p>Replaced 53 static SharePoint pages with a serverless chatbot that answered questions for 5 campus departments instantly, no staff needed.</p>
-                        <ul class="project-bullets">
-                            <li>S3 Vectors over OpenSearch: ~$350/month saved, sub-3s responses</li>
-                            <li>Fully serverless: Lambda + API Gateway + CloudFront</li>
-                            <li>Claude Haiku 4.5 for inference; Titan Embeddings V2 for vectors</li>
-                        </ul>
-                        <div class="tech-stack">
-                            <span class="tech-badge">Bedrock</span>
-                            <span class="tech-badge">Lambda</span>
-                            <span class="tech-badge">S3 Vectors</span>
-                            <span class="tech-badge">API Gateway</span>
-                            <span class="tech-badge">CloudFront</span>
-                            <span class="tech-badge">RAG</span>
-                        </div>
+                        <p>Serverless Bedrock chatbot that answered questions for 5 campus departments. Using S3 Vectors instead of OpenSearch saved ~$350 a month.</p>
                         <div class="project-links">
                             <a href="https://github.com/4uatul/Seattleu-Campus-Services-Chatbot" class="project-link" target="_blank">GitHub &rarr;</a>
                         </div>
@@ -1722,165 +978,22 @@
                     <button type="button" class="project-img-wrap" aria-label="Enlarge image: Lost and Found Platform"><img src="lostandfound.jpg" alt="Lost and Found Platform" width="900" height="675" loading="lazy"><span class="img-zoom-hint">⤢ View architecture</span></button>
                     <div class="project-content">
                         <h3>Lost &amp; Found Platform</h3>
-                        <p class="project-date">March 2026 · Ran at ~$0.90/day</p>
-                        <p>Three-tier AWS app connecting 4 campus offices under one lost-and-found system. Evaluated Lambda + DynamoDB against EC2 + RDS and chose PostgreSQL on RDS for complex relational queries.</p>
-                        <ul class="project-bullets">
-                            <li>Custom VPC with public/private subnets across two AZs, following Well-Architected best practices</li>
-                            <li>Cognito auth locked to @seattleu.edu; IAM least-privilege throughout</li>
-                            <li>CI/CD via GitHub Actions; nginx + Flask + React + PostgreSQL</li>
-                        </ul>
-                        <div class="tech-stack">
-                            <span class="tech-badge">EC2</span>
-                            <span class="tech-badge">RDS</span>
-                            <span class="tech-badge">VPC</span>
-                            <span class="tech-badge">Cognito</span>
-                            <span class="tech-badge">CloudFront</span>
-                            <span class="tech-badge">IAM</span>
-                            <span class="tech-badge">GitHub Actions</span>
-                        </div>
+                        <p class="project-date">March 2026</p>
+                        <p>Three-tier app on EC2 and RDS in a custom VPC that put 4 campus offices on one lost-and-found system. It ran for about $0.90 a day.</p>
                         <div class="project-links">
                             <a href="https://github.com/4uatul/seattleu-lost-and-found" class="project-link" target="_blank">GitHub &rarr;</a>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <!-- More projects -->
-            <div class="project-category-label">More projects</div>
-            <div class="projects-grid projects-compact">
-                <div class="project-card">
-                    <button type="button" class="project-img-wrap" aria-label="Enlarge image: NeatCode - AI Code Refactoring"><img src="ai-project2.jpg" alt="NeatCode - AI Code Refactoring" width="700" height="326" loading="lazy"><span class="img-zoom-hint">⤢ Enlarge</span></button>
-                    <div class="project-content">
-                        <h3>NeatCode: AI Code Refactoring</h3>
-                        <p class="project-date">March 2026</p>
-                        <p>Paste messy code, get it cleaned up by Gemini AI with an explanation for every change, so you actually understand what changed.</p>
-                        <ul class="project-bullets">
-                            <li>Dockerized Flask on Elastic Beanstalk; React on S3 + CloudFront</li>
-                            <li>Input guard rails reject non-code submissions</li>
-                            <li>Built with a team of 3 (Agile), then extended and deployed solo</li>
-                        </ul>
-                        <div class="tech-stack">
-                            <span class="tech-badge">Flask</span>
-                            <span class="tech-badge">React</span>
-                            <span class="tech-badge">Gemini AI</span>
-                            <span class="tech-badge">Elastic Beanstalk</span>
-                            <span class="tech-badge">Docker</span>
-                            <span class="tech-badge">CloudFront</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/4uatul/NeatCode" class="project-link" target="_blank">GitHub →</a>
-                        </div>
-                    </div>
-                </div>
 
                 <div class="project-card">
-                    <button type="button" class="project-img-wrap" aria-label="Enlarge image: Amazon Lex Banking Chatbot"><img src="ai-project1.jpg" alt="Amazon Lex Banking Chatbot" width="652" height="652" loading="lazy"><span class="img-zoom-hint">⤢ Enlarge</span></button>
-                    <div class="project-content">
-                        <h3>Amazon Lex Banking Chatbot</h3>
-                        <p class="project-date">November 2025</p>
-                        <p>Conversational chatbot for banking transactions with custom intents, slot types, and multi-turn dialogue, all wired to Lambda for live responses.</p>
-                        <ul class="project-bullets">
-                            <li>Lambda integration for dynamic, context-aware responses</li>
-                            <li>Deployed via CloudFormation (infrastructure as code)</li>
-                        </ul>
-                        <div class="tech-stack">
-                            <span class="tech-badge">Amazon Lex</span>
-                            <span class="tech-badge">Lambda</span>
-                            <span class="tech-badge">CloudFormation</span>
-                        </div>
-                        <div class="project-links">
-                            <span class="project-link-disabled">Private Repository</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card wip">
-                    <div class="project-img-wrap project-img-placeholder" aria-hidden="true">Building now</div>
-                    <div class="project-content">
-                        <h3>AWS Service Advisor Agent</h3>
-                        <p class="project-date">Building now · In progress</p>
-                        <p>Multi-agent proof-of-concept on Bedrock: an orchestrator agent reasons through a user's requirements, routes to specialist tools including a cost analyzer, and returns architecture recommendations with the trade-offs spelled out.</p>
-                        <ul class="project-bullets">
-                            <li>Runs on Bedrock AgentCore's managed harness with a custom MCP pricing server bridged through Gateway</li>
-                            <li>Amazon Nova Micro over larger models: 90%+ lower cost per query</li>
-                        </ul>
-                        <div class="tech-stack">
-                            <span class="tech-badge">Bedrock AgentCore</span>
-                            <span class="tech-badge">Strands Agents SDK</span>
-                            <span class="tech-badge">MCP</span>
-                            <span class="tech-badge">Amazon Nova</span>
-                            <span class="tech-badge">Python</span>
-                        </div>
-                        <div class="project-links">
-                            <span class="project-status">Work in progress</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <button type="button" class="project-img-wrap" aria-label="Enlarge image: YouTube Trending Analytics AWS Data Lake"><img src="de-project1.jpg" alt="YouTube Trending Analytics AWS Data Lake" width="1263" height="724" loading="lazy"><span class="img-zoom-hint">⤢ Enlarge</span></button>
+                    <button type="button" class="project-img-wrap" aria-label="Enlarge image: YouTube Trending Analytics data lake architecture"><img src="de-project1.jpg" alt="YouTube Trending Analytics data lake architecture" width="880" height="560" loading="lazy"><span class="img-zoom-hint">⤢ View architecture</span></button>
                     <div class="project-content">
                         <h3>YouTube Trending Analytics: Data Lake</h3>
                         <p class="project-date">November 2025</p>
-                        <p>Serverless ETL pipeline that ingests 1,000+ trending videos across 5 regions and makes them queryable in seconds.</p>
-                        <ul class="project-bullets">
-                            <li>Three-tier S3 lake: Raw → Cleansed → Analytics</li>
-                            <li>75% storage reduction · 80% query cost savings via Parquet</li>
-                            <li>Athena SQL + QuickSight dashboards</li>
-                        </ul>
-                        <div class="tech-stack">
-                            <span class="tech-badge">S3</span>
-                            <span class="tech-badge">Glue</span>
-                            <span class="tech-badge">Athena</span>
-                            <span class="tech-badge">PySpark</span>
-                            <span class="tech-badge">Parquet</span>
-                        </div>
+                        <p>Serverless ETL pipeline on S3, Glue and Athena for 1,000+ trending videos across 5 regions. Converting to Parquet cut storage by 75% and query costs by 80%.</p>
                         <div class="project-links">
-                            <a href="https://github.com/4uatul/Youtube_analysis_DE" class="project-link" target="_blank">GitHub →</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <button type="button" class="project-img-wrap" aria-label="Enlarge image: Real-Time TF-IDF Search Engine"><img src="de-project2.jpg" alt="Real-Time TF-IDF Search Engine" width="925" height="369" loading="lazy"><span class="img-zoom-hint">⤢ Enlarge</span></button>
-                    <div class="project-content">
-                        <h3>Real-Time TF-IDF Search Engine</h3>
-                        <p class="project-date">January 2026</p>
-                        <p>Distributed search engine that ranks large-scale text in real time using TF-IDF, built on Spark across an AWS multi-service stack.</p>
-                        <ul class="project-bullets">
-                            <li>Apache Spark on EMR for parallel processing</li>
-                            <li>EC2 · S3 · DynamoDB · Lambda backing the query layer</li>
-                        </ul>
-                        <div class="tech-stack">
-                            <span class="tech-badge">Apache Spark</span>
-                            <span class="tech-badge">EMR</span>
-                            <span class="tech-badge">DynamoDB</span>
-                            <span class="tech-badge">Python</span>
-                        </div>
-                        <div class="project-links">
-                            <span class="project-link-disabled">Private Repository</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <button type="button" class="project-img-wrap" aria-label="Enlarge image: Campus Operations Analytics"><img src="ds-project1.png" alt="Campus Operations Analytics" width="404" height="333" loading="lazy"><span class="img-zoom-hint">⤢ Enlarge</span></button>
-                    <div class="project-content">
-                        <h3>Campus Operations: Behavioral Segmentation</h3>
-                        <p class="project-date">September 2025</p>
-                        <p>Clustered campus department behavior patterns to surface where operations could be trimmed without hurting service quality.</p>
-                        <ul class="project-bullets">
-                            <li>5 distinct segments via GMM + K-Means</li>
-                            <li>25% reduction in unnecessary support tickets</li>
-                        </ul>
-                        <div class="tech-stack">
-                            <span class="tech-badge">Python</span>
-                            <span class="tech-badge">K-Means</span>
-                            <span class="tech-badge">GMM</span>
-                            <span class="tech-badge">Scikit-learn</span>
-                        </div>
-                        <div class="project-links">
-                            <span class="project-link-disabled">Private Repository</span>
+                            <a href="https://github.com/4uatul/Youtube_analysis_DE" class="project-link" target="_blank">GitHub &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -1888,329 +1001,64 @@
         </div>
     </section>
 
-    <!-- SKILLS -->
-    <section id="skills" class="skills">
+    <!-- TALKS & WRITING -->
+    <section id="talks" class="publications">
         <div class="container">
             <div class="section-header">
-                <h2>Skills</h2>
+                <h2>Talks &amp; Writing</h2>
             </div>
 
-            <div class="skills-grid">
-                <div class="skill-group">
-                    <div class="skill-group-title">Architecture</div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Well-Architected Framework</span>
-                        <span class="skill-tag">Multi-tier Design</span>
-                        <span class="skill-tag">Serverless Patterns</span>
-                        <span class="skill-tag">Cost Optimization</span>
-                        <span class="skill-tag">High Availability</span>
-                        <span class="skill-tag">CI/CD</span>
-                        <span class="skill-tag">Infrastructure as Code</span>
-                        <span class="skill-tag">Migration</span>
-                    </div>
+            <div class="talk-photos">
+                <a href="https://www.linkedin.com/posts/atul1000_aws-amazonbedrock-awsskillscenter-share-7473107161674481664-hnLP/" target="_blank"><img src="talk-exploration.jpg" alt="Atul presenting the campus RAG assistant at AI Exploration Day, AWS Skills Center" width="800" height="441" loading="lazy" style="object-position: 20% center"></a>
+                <a href="https://www.linkedin.com/posts/atul1000_aws-amazonbedrock-cloudcomputing-ugcPost-7453938882783629312-fxDP/" target="_blank"><img src="talk-bedrock.jpg" alt="Atul presenting at the AWS Cloud Club Amazon Bedrock workshop" width="800" height="600" loading="lazy"></a>
+                <a href="https://www.linkedin.com/posts/atul1000_aws-techcareers-generativeai-ugcPost-7509279119302582273-8wfe/" target="_blank"><img src="talk-technight.jpg" alt="WTIA Tech@Night panel at the AWS Skills Center" width="800" height="450" loading="lazy"></a>
+            </div>
+
+            <div class="talk-groups">
+                <div class="talk-group">
+                    <h3>Talks</h3>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-techcareers-generativeai-ugcPost-7509279119302582273-8wfe/" target="_blank">WTIA Tech@Night</a><span>Panelist, AWS Skills Center</span></li>
+                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-amazonbedrock-awsskillscenter-share-7473107161674481664-hnLP/" target="_blank">AI Exploration Day</a><span>Presented the campus RAG assistant</span></li>
+                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-cloudcomputing-buildinpublic-share-7471276646537379841-GsPA/" target="_blank">AWS Skillbuilders Community</a><span>Presented the Lost &amp; Found architecture</span></li>
+                        <li><a href="https://www.linkedin.com/posts/atul1000_grateful-for-an-amazing-evening-at-the-aws-ugcPost-7448427205069545472-f769/" target="_blank">AWS Speaker Series</a><span>Moderated the panel</span></li>
+                    </ul>
                 </div>
 
-                <div class="skill-group">
-                    <div class="skill-group-title">Networking & Security</div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">VPC Design</span>
-                        <span class="skill-tag">Public/Private Subnets</span>
-                        <span class="skill-tag">Security Groups</span>
-                        <span class="skill-tag">Least-Privilege IAM</span>
-                    </div>
+                <div class="talk-group">
+                    <h3>Workshops &amp; GameDays</h3>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-amazonbedrock-cloudcomputing-ugcPost-7453938882783629312-fxDP/" target="_blank">Amazon Bedrock workshop</a><span>Co-presented AWS fundamentals and ran a live quiz</span></li>
+                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-serverless-cloudcomputing-ugcPost-7456379101843734528-hlQ8/" target="_blank">Serverless workshop</a><span>Presented &ldquo;The Serverless Caf&eacute;&rdquo;</span></li>
+                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-agenticai-amazonbedrock-ugcPost-7476273370087714816-U0oW/" target="_blank">AWS GameDay</a><span>2nd place</span></li>
+                    </ul>
                 </div>
 
-                <div class="skill-group">
-                    <div class="skill-group-title">AWS Services</div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">EC2</span>
-                        <span class="skill-tag">S3</span>
-                        <span class="skill-tag">RDS</span>
-                        <span class="skill-tag">VPC</span>
-                        <span class="skill-tag">Lambda</span>
-                        <span class="skill-tag">CloudFront</span>
-                        <span class="skill-tag">Cognito</span>
-                        <span class="skill-tag">DynamoDB</span>
-                        <span class="skill-tag">Bedrock</span>
-                        <span class="skill-tag">API Gateway</span>
-                        <span class="skill-tag">S3 Vectors</span>
-                        <span class="skill-tag">IAM</span>
-                        <span class="skill-tag">Glue</span>
-                        <span class="skill-tag">Athena</span>
-                        <span class="skill-tag">EMR</span>
-                        <span class="skill-tag">CloudFormation</span>
-                        <span class="skill-tag">Elastic Beanstalk</span>
-                    </div>
-                </div>
-
-                <div class="skill-group">
-                    <div class="skill-group-title">AI & ML</div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Bedrock Knowledge Bases</span>
-                        <span class="skill-tag">Bedrock AgentCore</span>
-                        <span class="skill-tag">Strands Agents SDK</span>
-                        <span class="skill-tag">RAG</span>
-                        <span class="skill-tag">Titan Embeddings V2</span>
-                        <span class="skill-tag">Amazon Nova</span>
-                        <span class="skill-tag">FAISS</span>
-                        <span class="skill-tag">MCP</span>
-                        <span class="skill-tag">Scikit-learn</span>
-                        <span class="skill-tag">TensorFlow</span>
-                        <span class="skill-tag">PyTorch</span>
-                    </div>
-                </div>
-
-                <div class="skill-group">
-                    <div class="skill-group-title">Data & Analytics</div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">PostgreSQL</span>
-                        <span class="skill-tag">MySQL</span>
-                        <span class="skill-tag">DynamoDB</span>
-                        <span class="skill-tag">Apache Spark</span>
-                        <span class="skill-tag">PySpark</span>
-                        <span class="skill-tag">ETL Pipelines</span>
-                        <span class="skill-tag">Data Modeling</span>
-                        <span class="skill-tag">Power BI</span>
-                        <span class="skill-tag">Tableau</span>
-                    </div>
-                </div>
-
-                <div class="skill-group">
-                    <div class="skill-group-title">DevOps & Programming</div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">JavaScript</span>
-                        <span class="skill-tag">REST APIs</span>
-                        <span class="skill-tag">SQL</span>
-                        <span class="skill-tag">Bash</span>
-                        <span class="skill-tag">Docker</span>
-                        <span class="skill-tag">Git</span>
-                        <span class="skill-tag">GitHub Actions</span>
-                        <span class="skill-tag">nginx</span>
-                        <span class="skill-tag">Linux</span>
-                    </div>
+                <div class="talk-group">
+                    <h3>Videos &amp; Papers</h3>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-cloudcomputing-awscertified-ugcPost-7490998268760387584-IZ7v/" target="_blank">AWS in 60 Seconds: VPC</a><span>One AWS service per 60-second clip</span></li>
+                        <li><a href="https://ieeexplore.ieee.org/document/10306927" target="_blank">Heart Disease Prediction with ML</a><span>Paper, IEEE 2024</span></li>
+                        <li><a href="https://eudl.eu/doi/10.4108/eai.23-11-2023.2343140" target="_blank">BiLSTM for Toxic Comment Classification</a><span>Paper, EAI 2024</span></li>
+                    </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- PUBLICATIONS -->
-    <section id="publications" class="publications">
+    <!-- EXPERIENCE -->
+    <section id="experience" class="experience">
         <div class="container">
             <div class="section-header">
-                <h2>Publications &amp; Community</h2>
+                <h2>Experience</h2>
             </div>
 
-            <div class="publications-list">
-                <div class="cert-group-label">Research</div>
-                <div class="pub-item">
-                    <h3>Evaluating ML Algorithms for Heart Disease Prediction</h3>
-                    <div class="pub-meta">
-                        <span class="pub-venue">IEEE Xplore</span>
-                        <span class="pub-year">2024</span>
-                        <a href="https://ieeexplore.ieee.org/document/10306927" target="_blank" class="pub-link">Read Paper →</a>
-                    </div>
-                    <p>
-                        Comprehensive evaluation of six supervised ML algorithms for heart disease prediction,
-                        optimizing precision, recall, and F1-score to minimize false negatives in clinical decision support systems.
-                    </p>
-                </div>
-
-                <div class="pub-item">
-                    <h3>Bidirectional LSTM for Toxic Comment Classification</h3>
-                    <div class="pub-meta">
-                        <span class="pub-venue">EAI Journal</span>
-                        <span class="pub-year">2024</span>
-                        <a href="https://eudl.eu/doi/10.4108/eai.23-11-2023.2343140" target="_blank" class="pub-link">Read Paper →</a>
-                    </div>
-                    <p>
-                        Novel Bidirectional LSTM + Convolution approach for identifying and classifying toxic comments online,
-                        demonstrating improved NLP performance across benchmark datasets.
-                    </p>
-                </div>
-
-                <div class="cert-group-label">Community &amp; Speaking</div>
-                <div class="pub-item">
-                    <h3>AWS in 60 Seconds</h3>
-                    <div class="pub-meta">
-                        <span class="pub-venue">LinkedIn Series</span>
-                        <span class="pub-year">8 episodes</span>
-                        <a href="https://www.linkedin.com/in/atul1000" target="_blank" class="pub-link">Watch on LinkedIn &rarr;</a>
-                    </div>
-                    <p>
-                        One AWS service explained per 60-second clip, written and shot solo.
-                        8K+ views and 180+ likes across the series.
-                    </p>
-                </div>
-
-                <div class="pub-item">
-                    <h3>Campus to Cloud</h3>
-                    <div class="pub-meta">
-                        <span class="pub-venue">LinkedIn Write-ups</span>
-                        <span class="pub-year">Build in public</span>
-                    </div>
-                    <p>
-                        Build-in-public posts on designing and deploying the Bedrock RAG assistant and
-                        Lost &amp; Found @ SU, including the trade-offs behind each architecture call.
-                    </p>
-                </div>
-
-                <div class="pub-item">
-                    <h3>Speaking</h3>
-                    <div class="pub-meta">
-                        <span class="pub-venue">Talks &amp; Panels</span>
-                        <span class="pub-year">2026</span>
-                    </div>
-                    <p>
-                        Presented the RAG assistant at AWS Skills Center AI Exploration Day (160 attendees)
-                        and AWS Hackathon 2026 &middot; WTIA Tech@Night panelist (Sep 2026) &middot;
-                        AWS Skill Builders Community Webinar.
-                    </p>
-                </div>
-
-                <div class="pub-item">
-                    <h3>2nd place, AWS Agentic AI GameDay</h3>
-                    <div class="pub-meta">
-                        <span class="pub-venue">Competition</span>
-                        <span class="pub-year">AWS Summer in SLU</span>
-                    </div>
-                    <p>
-                        A hands-on AWS GameDay focused on agentic AI, held in Seattle's South Lake Union.
-                    </p>
-                </div>
-
-                <div class="pub-item">
-                    <h3>Currently learning</h3>
-                    <div class="pub-meta">
-                        <span class="pub-venue">In Progress</span>
-                    </div>
-                    <p>
-                        Udacity Future AWS Agent Engineer Nanodegree, and my second BeSA program,
-                        Agentic AI: POC to Production on AWS.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CERTIFICATIONS -->
-    <section id="certifications" class="certifications">
-        <div class="container">
-            <div class="section-header">
-                <h2>Certifications</h2>
-                <a href="https://www.credly.com/users/atul_bhardwaj" target="_blank" class="credly-link">
-                    View all badges on Credly ↗
-                </a>
-            </div>
-
-            <div class="cert-group-label">Amazon Web Services</div>
-            <div class="certs-grid">
-                <div class="cert-card">
-                    <a href="https://www.credly.com/badges/da566c70-a6e6-4843-a0bb-b25d89c13474/public_url" target="_blank" class="cert-link-icon" title="View on Credly">↗</a>
-                    <a href="https://www.credly.com/badges/da566c70-a6e6-4843-a0bb-b25d89c13474/public_url" target="_blank">
-                        <img src="saa.png" alt="AWS Solutions Architect Associate" class="cert-badge-img" width="320" height="320" loading="lazy">
-                    </a>
-                    <div class="cert-info">
-                        <h3>Solutions Architect – Associate</h3>
-                        <span class="issuer">Amazon Web Services</span>
-                        <span class="year">SAA-C03 &middot; Feb 2026</span>
-                    </div>
-                </div>
-
-                <div class="cert-card">
-                    <a href="https://www.credly.com/badges/5b5cf9c1-0ce7-4aeb-a5f0-2a8adcff8483/public_url" target="_blank" class="cert-link-icon" title="View on Credly">↗</a>
-                    <a href="https://www.credly.com/badges/5b5cf9c1-0ce7-4aeb-a5f0-2a8adcff8483/public_url" target="_blank">
-                        <img src="aws-certified-machine-learning-engineer-associate.png" alt="AWS Machine Learning Engineer Associate" class="cert-badge-img" width="600" height="600" loading="lazy">
-                    </a>
-                    <div class="cert-info">
-                        <h3>Machine Learning Engineer – Associate</h3>
-                        <span class="issuer">Amazon Web Services</span>
-                        <span class="year">MLA-C02 &middot; Oct 2026</span>
-                    </div>
-                </div>
-
-                <div class="cert-card">
-                    <a href="https://www.credly.com/badges/0b1933e0-8858-4f45-9eef-3116bca7cd09/public_url" target="_blank" class="cert-link-icon" title="View on Credly">↗</a>
-                    <a href="https://www.credly.com/badges/0b1933e0-8858-4f45-9eef-3116bca7cd09/public_url" target="_blank">
-                        <img src="ccp.png" alt="AWS Cloud Practitioner" class="cert-badge-img" width="320" height="320" loading="lazy">
-                    </a>
-                    <div class="cert-info">
-                        <h3>Certified Cloud Practitioner</h3>
-                        <span class="issuer">Amazon Web Services</span>
-                        <span class="year">CLF-C02 &middot; Feb 2026</span>
-                    </div>
-                </div>
-
-                <div class="cert-card">
-                    <a href="https://www.credly.com/badges/714cc18b-8f49-4b77-8488-6942304041fb/public_url" target="_blank" class="cert-link-icon" title="View on Credly">↗</a>
-                    <a href="https://www.credly.com/badges/714cc18b-8f49-4b77-8488-6942304041fb/public_url" target="_blank">
-                        <img src="aip.png" alt="AWS AI Practitioner" class="cert-badge-img" width="320" height="320" loading="lazy">
-                    </a>
-                    <div class="cert-info">
-                        <h3>AI Practitioner</h3>
-                        <span class="issuer">Amazon Web Services</span>
-                        <span class="year">AIF-C01 &middot; Feb 2026</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="cert-group-label">Agentic AI</div>
-            <div class="certs-grid certs-grid-secondary">
-                <div class="cert-card">
-                    <a href="https://besa.techexpert.io/badge/atul/665" target="_blank" class="cert-link-icon" title="View Badge">↗</a>
-                    <a href="https://besa.techexpert.io/badge/atul/665" target="_blank">
-                        <img src="besa1.png" alt="Foundations of AI Agents" class="cert-badge-img" width="320" height="320" loading="lazy">
-                    </a>
-                    <div class="cert-info">
-                        <h3>Foundations of AI Agents</h3>
-                    </div>
-                </div>
-                <div class="cert-card">
-                    <a href="https://besa.techexpert.io/badge/atul/670" target="_blank" class="cert-link-icon" title="View Badge">↗</a>
-                    <a href="https://besa.techexpert.io/badge/atul/670" target="_blank">
-                        <img src="besa2.png" alt="Building with Agentic AI" class="cert-badge-img" width="320" height="320" loading="lazy">
-                    </a>
-                    <div class="cert-info">
-                        <h3>Building with Agentic AI</h3>
-                    </div>
-                </div>
-                <div class="cert-card">
-                    <a href="https://besa.techexpert.io/badge/atul/675" target="_blank" class="cert-link-icon" title="View Badge">↗</a>
-                    <a href="https://besa.techexpert.io/badge/atul/675" target="_blank">
-                        <img src="besa3.png" alt="Designing with Strands Agents" class="cert-badge-img" width="320" height="320" loading="lazy">
-                    </a>
-                    <div class="cert-info">
-                        <h3>Designing with Strands Agents</h3>
-                    </div>
-                </div>
-                <div class="cert-card">
-                    <a href="https://besa.techexpert.io/badge/atul/676" target="_blank" class="cert-link-icon" title="View Badge">↗</a>
-                    <a href="https://besa.techexpert.io/badge/atul/676" target="_blank">
-                        <img src="besa4.png" alt="Building at Scale with Bedrock AgentCore" class="cert-badge-img" width="320" height="320" loading="lazy">
-                    </a>
-                    <div class="cert-info">
-                        <h3>Building at Scale with Bedrock AgentCore</h3>
-                    </div>
-                </div>
-                <div class="cert-card">
-                    <a href="https://besa.techexpert.io/badge/atul/677" target="_blank" class="cert-link-icon" title="View Badge">↗</a>
-                    <a href="https://besa.techexpert.io/badge/atul/677" target="_blank">
-                        <img src="besa5.png" alt="Model Context Protocol in Practice" class="cert-badge-img" width="320" height="320" loading="lazy">
-                    </a>
-                    <div class="cert-info">
-                        <h3>Model Context Protocol in Practice</h3>
-                    </div>
-                </div>
-                <div class="cert-card">
-                    <a href="https://besa.techexpert.io/badge/atul/710" target="_blank" class="cert-link-icon" title="View Badge">↗</a>
-                    <a href="https://besa.techexpert.io/badge/atul/710" target="_blank">
-                        <img src="besa6.png" alt="Supercharging Development with Kiro" class="cert-badge-img" width="320" height="320" loading="lazy">
-                    </a>
-                    <div class="cert-info">
-                        <h3>Supercharging Development with Kiro</h3>
-                    </div>
-                </div>
-            </div>
+            <ul class="roles">
+                <li><span class="role-name">Solutions Architect</span><span class="role-date" data-started="Jan 2027 – Present">Starts Jan 2027</span><span class="role-org">Amazon Web Services</span></li>
+                <li><span class="role-name">Cloud Solutions Lead</span><span class="role-date">Jan – Jun 2026</span><span class="role-org">AWS Student Builder Groups, Seattle University</span></li>
+                <li><span class="role-name">Operations Technician</span><span class="role-date">Oct 2024 – Jun 2026</span><span class="role-org">Campus Services, Seattle University</span></li>
+                <li><span class="role-name">Data Solutions Lead</span><span class="role-date">Sep 2025 – Apr 2026</span><span class="role-org">Statistics Without Borders (volunteer)</span></li>
+            </ul>
         </div>
     </section>
 
@@ -2219,7 +1067,7 @@
         <div class="container">
             <div class="section-header">
                 <h2>Contact</h2>
-                <p>Open to full-time roles in solutions architecture, pre-sales, technical consulting and AI analytics. Email me or use the form.</p>
+                <p>Email me or use the form.</p>
             </div>
 
             <div class="contact-layout">
@@ -2232,12 +1080,6 @@
                         </a>
                         <button type="button" class="copy-btn" id="copyEmail" data-email="mail@atulbhardwaj.com">Copy</button>
                     </div>
-                    <div class="contact-item">
-                        <div class="ci-text">
-                            <strong>Location</strong>
-                            <span>Seattle, WA · Open to relocate</span>
-                        </div>
-                    </div>
                     <a href="https://www.linkedin.com/in/atul1000" target="_blank" class="contact-item">
                         <div class="ci-text">
                             <strong>LinkedIn</strong>
@@ -2248,12 +1090,6 @@
                         <div class="ci-text">
                             <strong>GitHub</strong>
                             <span>github.com/4uatul</span>
-                        </div>
-                    </a>
-                    <a href="Atul_Bhardwaj_Resume.pdf" class="contact-item" download>
-                        <div class="ci-text">
-                            <strong>Resume</strong>
-                            <span>Download PDF</span>
                         </div>
                     </a>
                 </div>
@@ -2274,11 +1110,11 @@
                         </div>
                         <div class="form-group">
                             <label for="subject">Subject</label>
-                            <input type="text" id="subject" name="subject" required placeholder="Role or opportunity">
+                            <input type="text" id="subject" name="subject" required placeholder="What's this about?">
                         </div>
                         <div class="form-group">
                             <label for="message">Message</label>
-                            <textarea id="message" name="message" required placeholder="A few lines about the role, team or project"></textarea>
+                            <textarea id="message" name="message" required placeholder="A few lines is plenty"></textarea>
                         </div>
                         <button type="submit" class="submit-btn">Send message</button>
                         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
@@ -2291,13 +1127,7 @@
     <!-- FOOTER -->
     <footer>
         <div class="container">
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/atul1000" target="_blank">LinkedIn</a>
-                <a href="https://github.com/4uatul" target="_blank">GitHub</a>
-                <a href="mailto:mail@atulbhardwaj.com">Email</a>
-            </div>
-            <p><strong>Atul Bhardwaj</strong> · Cloud &amp; AI Solutions</p>
-            <p>Hand-written HTML, CSS and JS. No framework, no build step.</p>
+            <p><strong>Atul Bhardwaj</strong> · <span data-started="Solutions Architect at AWS">Cloud &amp; AI Solutions</span></p>
         </div>
     </footer>
 
@@ -2311,9 +1141,15 @@
     <script>
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+        // I start at AWS on Jan 4, 2027 (Pacific). From then on, anything marked
+        // data-started switches to its present-tense wording.
+        if (Date.now() >= Date.parse('2027-01-04T00:00:00-08:00')) {
+            document.querySelectorAll('[data-started]').forEach(el => { el.textContent = el.dataset.started; });
+        }
+
         // A little something for anyone poking around in devtools
         console.log('%chey, curious about the code?', 'font-size:15px; font-weight:700; color:#2563eb;');
-        console.log('%cNo framework, no build step, just hand-written HTML/CSS/JS. If you\'re hiring for solutions architecture, pre-sales or consulting, let\'s talk: mail@atulbhardwaj.com', 'font-size:12px; color:#64748b;');
+        console.log('%cNo framework, no build step, just hand-written HTML/CSS/JS. Say hi: mail@atulbhardwaj.com', 'font-size:12px; color:#64748b;');
 
         // Miss you already
         const defaultTitle = document.title;
@@ -2354,7 +1190,7 @@
             });
         }, { threshold: 0.08, rootMargin: '0px 0px -80px 0px' });
 
-        document.querySelectorAll('.timeline-item, .project-card, .pub-item, .cert-card, .stat-card, .skill-group, .edu-card').forEach(el => {
+        document.querySelectorAll('.project-card, .talk-group').forEach(el => {
             el.style.opacity = '0';
             el.style.transform = 'translateY(18px)';
             el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
