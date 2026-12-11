@@ -221,48 +221,55 @@
         }
 
         .hero .container {
-            max-width: 1000px;
+            max-width: 980px;
             display: grid;
-            grid-template-columns: 360px 1fr;
-            gap: 4rem;
+            grid-template-columns: 400px 1fr;
+            gap: 4.5rem;
             align-items: end;
         }
 
-        /* free-standing cut-out portrait, standing on the hero's bottom edge */
+        /* the portrait stands on the hero's bottom edge, in front of a sketch
+           of one of my real builds (the SUChatBot architecture) */
         .hero-photo {
             position: relative;
-            display: block;
-            width: 360px;
+            width: 400px;
+            height: 470px;
             animation: fadeUp 0.8s ease both;
         }
 
-        /* soft studio light behind the head and shoulders (no edges, no shape) */
-        .hero-photo::before {
-            content: '';
+        .hero-arch {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-arch path { fill: none; stroke: rgba(125,211,252,0.45); stroke-width: 1.2; stroke-dasharray: 4 4; }
+        .hero-arch path.tip { stroke: rgba(125,211,252,0.6); stroke-dasharray: none; }
+        .hero-arch rect { fill: rgba(15,23,42,0.55); stroke: rgba(125,211,252,0.55); stroke-width: 1; }
+        .hero-arch text { fill: rgba(224,242,254,0.78); font: 600 10.5px 'Plus Jakarta Sans', sans-serif; }
+
+        .hero-portrait {
             position: absolute;
             left: 50%;
-            top: -6%;
-            width: 150%;
-            aspect-ratio: 1;
+            bottom: 0;
+            width: 330px;
             transform: translateX(-50%);
-            background: radial-gradient(circle, rgba(110,150,210,0.42) 0%, rgba(110,150,210,0.16) 38%, transparent 68%);
-            pointer-events: none;
         }
 
         /* the photo cuts off at the chest and shoulders, so the bottom and the
            outer edges fade into the background instead of ending in hard lines */
         .profile-img {
-            position: relative;
             display: block;
             width: 100%;
             height: auto;
             -webkit-mask-image:
-                linear-gradient(to bottom, #000 70%, transparent 100%),
-                linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+                linear-gradient(to bottom, #000 80%, transparent 100%),
+                linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
             -webkit-mask-composite: source-in;
             mask-image:
-                linear-gradient(to bottom, #000 70%, transparent 100%),
-                linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+                linear-gradient(to bottom, #000 80%, transparent 100%),
+                linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
             mask-composite: intersect;
         }
 
@@ -330,7 +337,7 @@
         /* ============================================
            ABOUT
            ============================================ */
-        .about { background: var(--card); }
+        .about { background: var(--surface); }
 
         .about-text {
             max-width: 680px;
@@ -383,7 +390,7 @@
         /* ============================================
            EXPERIENCE
            ============================================ */
-        .experience { background: var(--surface); }
+        .experience { background: var(--card); }
 
         .roles {
             list-style: none;
@@ -563,9 +570,20 @@
 
         .talk-photos a:hover img { opacity: 0.88; }
 
+        /* phones: all three photos in a swipeable row; the next one peeks in */
         @media (max-width: 600px) {
-            .talk-photos { grid-template-columns: 1fr; margin-bottom: 2rem; }
-            .talk-photos a:not(:first-child) { display: none; }
+            .talk-photos {
+                grid-template-columns: none;
+                grid-auto-flow: column;
+                grid-auto-columns: 82%;
+                gap: 0.75rem;
+                margin-bottom: 2rem;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                scrollbar-width: none;
+            }
+            .talk-photos::-webkit-scrollbar { display: none; }
+            .talk-photos a { scroll-snap-align: start; }
         }
 
         .talk-groups {
@@ -880,7 +898,8 @@
             .hero { padding-top: 100px; text-align: center; }
             .hero .container { grid-template-columns: 1fr; gap: 1.5rem; justify-items: center; }
             .hero-text { order: -1; padding-bottom: 0; }
-            .hero-photo { width: 260px; }
+            .hero-photo { width: 320px; height: 370px; }
+            .hero-portrait { width: 260px; }
             .hero .tagline { margin-left: auto; margin-right: auto; }
             .hero .cta-buttons { justify-content: center; }
         }
@@ -926,8 +945,8 @@
             </div>
             <ul id="nav-menu">
                 <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
                 <li><a href="#talks">Talks &amp; Writing</a></li>
+                <li><a href="#projects">Projects</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -937,10 +956,27 @@
     <!-- HERO -->
     <section class="hero">
         <div class="container">
-            <picture class="hero-photo">
-                <source srcset="profile-cutout.avif" type="image/avif">
-                <img src="profile-cutout.png" alt="Atul Bhardwaj" class="profile-img" width="695" height="743" fetchpriority="high">
-            </picture>
+            <div class="hero-photo">
+                <!-- sketch of a real build: the SUChatBot architecture -->
+                <svg class="hero-arch" viewBox="0 0 400 470" aria-hidden="true">
+                    <defs><marker id="arch-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8" class="tip"/></marker></defs>
+                    <path d="M74 72 C 120 72, 150 62, 188 60" marker-end="url(#arch-arrow)"/>
+                    <path d="M284 74 C 330 92, 346 122, 346 160" marker-end="url(#arch-arrow)"/>
+                    <path d="M346 198 C 346 226, 346 238, 346 254" marker-end="url(#arch-arrow)"/>
+                    <path d="M318 286 C 250 330, 170 340, 120 320" marker-end="url(#arch-arrow)"/>
+                    <path d="M70 302 C 64 252, 60 232, 62 198" marker-end="url(#arch-arrow)"/>
+                    <g><rect x="18" y="52" width="56" height="26" rx="7"/><text x="30" y="69">Users</text></g>
+                    <g><rect x="190" y="46" width="94" height="28" rx="7"/><text x="202" y="64">CloudFront</text></g>
+                    <g><rect x="300" y="162" width="92" height="36" rx="7"/><text x="313" y="178">API</text><text x="313" y="191">Gateway</text></g>
+                    <g><rect x="308" y="256" width="82" height="28" rx="7"/><text x="324" y="274">Lambda</text></g>
+                    <g><rect x="22" y="302" width="96" height="28" rx="7"/><text x="34" y="320">Bedrock</text></g>
+                    <g><rect x="14" y="162" width="96" height="36" rx="7"/><text x="26" y="178">S3</text><text x="26" y="191">Vectors</text></g>
+                </svg>
+                <picture class="hero-portrait">
+                    <source srcset="profile-cutout.avif" type="image/avif">
+                    <img src="profile-cutout.png" alt="Atul Bhardwaj" class="profile-img" width="695" height="743" fetchpriority="high">
+                </picture>
+            </div>
             <div class="hero-text">
                 <h1>Atul Bhardwaj</h1>
                 <p class="hero-role" data-started="Solutions Architect at AWS">Incoming Solutions Architect at AWS</p>
@@ -975,6 +1011,51 @@
                         <a href="https://www.credly.com/badges/714cc18b-8f49-4b77-8488-6942304041fb/public_url" target="_blank" title="AI Practitioner (verify on Credly)"><img src="aip.png" alt="AWS Certified AI Practitioner" width="320" height="320"></a>
                     </div>
                     <a href="https://www.credly.com/users/atul_bhardwaj" target="_blank" class="certs-label">4x AWS Certified</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TALKS & WRITING -->
+    <section id="talks" class="publications">
+        <div class="container">
+            <div class="section-header">
+                <h2>Talks &amp; Writing</h2>
+            </div>
+
+            <div class="talk-photos">
+                <a href="https://www.linkedin.com/posts/atul1000_aws-amazonbedrock-awsskillscenter-share-7473107161674481664-hnLP/" target="_blank"><img src="talk-exploration.jpg" alt="Atul presenting the campus RAG assistant at AI Exploration Day, AWS Skills Center" width="800" height="441" loading="lazy" style="object-position: 20% center"></a>
+                <a href="https://www.linkedin.com/posts/atul1000_aws-amazonbedrock-cloudcomputing-ugcPost-7453938882783629312-fxDP/" target="_blank"><img src="talk-bedrock.jpg" alt="Atul presenting at the AWS Cloud Club Amazon Bedrock workshop" width="800" height="600" loading="lazy"></a>
+                <a href="https://www.linkedin.com/posts/atul1000_aws-techcareers-generativeai-ugcPost-7509279119302582273-8wfe/" target="_blank"><img src="talk-technight.jpg" alt="WTIA Tech@Night panel at the AWS Skills Center" width="800" height="450" loading="lazy"></a>
+            </div>
+
+            <div class="talk-groups">
+                <div class="talk-group">
+                    <h3>Talks</h3>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-techcareers-generativeai-ugcPost-7509279119302582273-8wfe/" target="_blank">WTIA Tech@Night</a><span>Panelist, AWS Skills Center</span></li>
+                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-amazonbedrock-awsskillscenter-share-7473107161674481664-hnLP/" target="_blank">AI Exploration Day</a><span>Presented the campus RAG assistant</span></li>
+                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-cloudcomputing-buildinpublic-share-7471276646537379841-GsPA/" target="_blank">AWS Skillbuilders Community</a><span>Presented the Lost &amp; Found architecture</span></li>
+                        <li><a href="https://www.linkedin.com/posts/atul1000_grateful-for-an-amazing-evening-at-the-aws-ugcPost-7448427205069545472-f769/" target="_blank">AWS Speaker Series</a><span>Moderated the panel</span></li>
+                    </ul>
+                </div>
+
+                <div class="talk-group">
+                    <h3>Workshops &amp; GameDays</h3>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-amazonbedrock-cloudcomputing-ugcPost-7453938882783629312-fxDP/" target="_blank">Amazon Bedrock workshop</a><span>Co-presented AWS fundamentals and ran a live quiz</span></li>
+                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-serverless-cloudcomputing-ugcPost-7456379101843734528-hlQ8/" target="_blank">Serverless workshop</a><span>Presented &ldquo;The Serverless Caf&eacute;&rdquo;</span></li>
+                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-agenticai-amazonbedrock-ugcPost-7476273370087714816-U0oW/" target="_blank">AWS GameDay</a><span>2nd place</span></li>
+                    </ul>
+                </div>
+
+                <div class="talk-group">
+                    <h3>Videos &amp; Papers</h3>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-cloudcomputing-awscertified-ugcPost-7490998268760387584-IZ7v/" target="_blank">AWS in 60 Seconds: VPC</a><span>One AWS service per 60-second clip</span></li>
+                        <li><a href="https://ieeexplore.ieee.org/document/10306927" target="_blank">Heart Disease Prediction with ML</a><span>Paper, IEEE 2024</span></li>
+                        <li><a href="https://eudl.eu/doi/10.4108/eai.23-11-2023.2343140" target="_blank">BiLSTM for Toxic Comment Classification</a><span>Paper, EAI 2024</span></li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -1022,51 +1103,6 @@
                             <a href="https://github.com/4uatul/Youtube_analysis_DE" class="project-link" target="_blank">GitHub &rarr;</a>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- TALKS & WRITING -->
-    <section id="talks" class="publications">
-        <div class="container">
-            <div class="section-header">
-                <h2>Talks &amp; Writing</h2>
-            </div>
-
-            <div class="talk-photos">
-                <a href="https://www.linkedin.com/posts/atul1000_aws-amazonbedrock-awsskillscenter-share-7473107161674481664-hnLP/" target="_blank"><img src="talk-exploration.jpg" alt="Atul presenting the campus RAG assistant at AI Exploration Day, AWS Skills Center" width="800" height="441" loading="lazy" style="object-position: 20% center"></a>
-                <a href="https://www.linkedin.com/posts/atul1000_aws-amazonbedrock-cloudcomputing-ugcPost-7453938882783629312-fxDP/" target="_blank"><img src="talk-bedrock.jpg" alt="Atul presenting at the AWS Cloud Club Amazon Bedrock workshop" width="800" height="600" loading="lazy"></a>
-                <a href="https://www.linkedin.com/posts/atul1000_aws-techcareers-generativeai-ugcPost-7509279119302582273-8wfe/" target="_blank"><img src="talk-technight.jpg" alt="WTIA Tech@Night panel at the AWS Skills Center" width="800" height="450" loading="lazy"></a>
-            </div>
-
-            <div class="talk-groups">
-                <div class="talk-group">
-                    <h3>Talks</h3>
-                    <ul>
-                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-techcareers-generativeai-ugcPost-7509279119302582273-8wfe/" target="_blank">WTIA Tech@Night</a><span>Panelist, AWS Skills Center</span></li>
-                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-amazonbedrock-awsskillscenter-share-7473107161674481664-hnLP/" target="_blank">AI Exploration Day</a><span>Presented the campus RAG assistant</span></li>
-                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-cloudcomputing-buildinpublic-share-7471276646537379841-GsPA/" target="_blank">AWS Skillbuilders Community</a><span>Presented the Lost &amp; Found architecture</span></li>
-                        <li><a href="https://www.linkedin.com/posts/atul1000_grateful-for-an-amazing-evening-at-the-aws-ugcPost-7448427205069545472-f769/" target="_blank">AWS Speaker Series</a><span>Moderated the panel</span></li>
-                    </ul>
-                </div>
-
-                <div class="talk-group">
-                    <h3>Workshops &amp; GameDays</h3>
-                    <ul>
-                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-amazonbedrock-cloudcomputing-ugcPost-7453938882783629312-fxDP/" target="_blank">Amazon Bedrock workshop</a><span>Co-presented AWS fundamentals and ran a live quiz</span></li>
-                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-serverless-cloudcomputing-ugcPost-7456379101843734528-hlQ8/" target="_blank">Serverless workshop</a><span>Presented &ldquo;The Serverless Caf&eacute;&rdquo;</span></li>
-                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-agenticai-amazonbedrock-ugcPost-7476273370087714816-U0oW/" target="_blank">AWS GameDay</a><span>2nd place</span></li>
-                    </ul>
-                </div>
-
-                <div class="talk-group">
-                    <h3>Videos &amp; Papers</h3>
-                    <ul>
-                        <li><a href="https://www.linkedin.com/posts/atul1000_aws-cloudcomputing-awscertified-ugcPost-7490998268760387584-IZ7v/" target="_blank">AWS in 60 Seconds: VPC</a><span>One AWS service per 60-second clip</span></li>
-                        <li><a href="https://ieeexplore.ieee.org/document/10306927" target="_blank">Heart Disease Prediction with ML</a><span>Paper, IEEE 2024</span></li>
-                        <li><a href="https://eudl.eu/doi/10.4108/eai.23-11-2023.2343140" target="_blank">BiLSTM for Toxic Comment Classification</a><span>Paper, EAI 2024</span></li>
-                    </ul>
                 </div>
             </div>
         </div>
