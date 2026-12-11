@@ -340,7 +340,7 @@
         .about { background: var(--surface); }
 
         .about-text {
-            max-width: 680px;
+            max-width: 980px;
             margin: 0 auto;
         }
 
@@ -386,6 +386,80 @@
         }
 
         .certs-label:hover { color: var(--blue); }
+
+        /* journey: five stops on one line, the latest one filled in */
+        .journey {
+            list-style: none;
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.25rem;
+            max-width: 980px;
+            margin: 2.25rem auto 0.5rem;
+        }
+
+        .journey::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 7px;
+            height: 2px;
+            background: linear-gradient(to right, var(--border), var(--blue));
+        }
+
+        .journey li { position: relative; padding-top: 1.6rem; }
+
+        .journey li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 2px solid var(--blue);
+        }
+
+        .journey li.j-now::before { background: var(--blue); box-shadow: 0 0 0 4px var(--blue-light); }
+
+        .j-when {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: var(--blue);
+        }
+
+        .j-what {
+            display: block;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--text);
+            text-wrap: balance;
+        }
+
+        .j-what .nowrap { white-space: nowrap; }
+
+        .journey + .about-text .about-certs { margin-top: 2rem; }
+
+        @media (max-width: 768px) {
+            .journey { grid-template-columns: 1fr; gap: 1.1rem; padding-left: 1.6rem; }
+            .journey::before {
+                left: 7px;
+                right: auto;
+                top: 0;
+                bottom: 0;
+                width: 2px;
+                height: auto;
+                background: linear-gradient(to bottom, var(--border), var(--blue));
+            }
+            .journey li { padding-top: 0; }
+            .journey li::before { left: -1.6rem; top: 3px; }
+        }
 
         /* ============================================
            EXPERIENCE
@@ -997,12 +1071,16 @@
             </div>
 
             <div class="about-text">
-                <p>
-                    I finished my CS master's at Seattle University in 2026. I spent most of my time there building on AWS, led the AWS Cloud Club, and co-hosted a 24-hour hackathon with UW after cold-emailing Jeff Barr.
-                </p>
-                <p>
-                    <span data-started="In January 2027 I joined">In January 2027 I'm joining</span> AWS as a Solutions Architect. I like figuring out the right architecture for a problem, not just the most popular one.
-                </p>
+                <p>I like finding the right architecture for a problem, which isn't always the most popular one.</p>
+            </div>
+            <ol class="journey">
+                <li><span class="j-when">2024</span><span class="j-what">Started my CS master's at Seattle University</span></li>
+                <li><span class="j-when">2025</span><span class="j-what">Found the AWS Skills Center and kept coming back to learn cloud</span></li>
+                <li><span class="j-when">2026</span><span class="j-what">Led the AWS Cloud Club and <span class="nowrap">co-hosted</span> a <span class="nowrap">24-hour</span> hackathon with UW</span></li>
+                <li><span class="j-when">Jun 2026</span><span class="j-what">Graduated on Sunday. Back at the Skills Center on Wednesday, this time presenting</span></li>
+                <li class="j-now"><span class="j-when">Jan 2027</span><span class="j-what" data-started="Joined AWS as a Solutions Architect">Joining AWS as a Solutions Architect</span></li>
+            </ol>
+            <div class="about-text">
                 <div class="about-certs">
                     <div class="cert-badges" aria-label="AWS certifications">
                         <a href="https://www.credly.com/badges/da566c70-a6e6-4843-a0bb-b25d89c13474/public_url" target="_blank" title="Solutions Architect – Associate (verify on Credly)"><img src="saa.png" alt="AWS Certified Solutions Architect – Associate" width="320" height="320"></a>
