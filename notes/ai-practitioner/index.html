@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS AI Practitioner notes (AIF-C01) | Atul Bhardwaj</title>
+    <meta name="description" content="Plain-English study notes for the AWS Certified AI Practitioner exam (AIF-C01), covering all five domains, including agentic AI.">
+    <link rel="canonical" href="https://atulbhardwaj.com/notes/ai-practitioner/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://atulbhardwaj.com/notes/ai-practitioner/">
+    <meta property="og:title" content="AWS AI Practitioner notes (AIF-C01)">
+    <meta property="og:description" content="Plain-English study notes covering all five domains, including agentic AI.">
+    <meta property="og:image" content="https://atulbhardwaj.com/og-image.jpg?v=4">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/notes/notes.css">
+</head>
+<body>
+
+    <div class="top">
+        <div>
+            <a href="/">Atul <span>Bhardwaj</span></a>
+            <a href="/#notes" class="back">Back to site</a>
+        </div>
+    </div>
+
+    <div class="page">
+        <header>
+            <h1>AWS AI Practitioner notes</h1>
+            <p>What each thing is, when you'd use it, and what it gets confused with, across all five domains.</p>
+            <p class="meta">Exam version AIF-C01, following the October 2026 exam guide. Last updated December 30, 2026. These are my personal notes, not official AWS material. AWS changes often, so check the <a href="https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html">official exam guide</a> before you book.</p>
+        </header>
+
+        <nav class="toc" aria-label="On this page">
+            <ul>
+                <li><a href="#exam">The exam</a></li>
+                <li><a href="#ml">1. AI and ML basics</a><span>20%</span></li>
+                <li><a href="#genai">2. Generative AI basics</a><span>24%</span></li>
+                <li><a href="#apps">3. Building with foundation models</a><span>28%</span></li>
+                <li><a href="#responsible">4. Responsible AI</a><span>14%</span></li>
+                <li><a href="#security">5. Security, compliance and governance</a><span>14%</span></li>
+                <li><a href="#lookup">Quick lookup</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="exam">
+                <h2>The exam</h2>
+                <ul>
+                    <li>65 questions in 90 minutes. 50 count toward your score and 15 don't, but you can't tell which.</li>
+                    <li>You need 700 out of 1,000. You don't have to pass each domain separately.</li>
+                    <li>There's no penalty for guessing, so answer everything.</li>
+                    <li>Domains 2 and 3 make up 52% of the score, so start there.</li>
+                </ul>
+            </section>
+
+            <section id="ml">
+                <h2>1. AI and ML basics</h2>
+                <p class="weight">20% of the scored exam</p>
+
+                <h3>Core terms</h3>
+                <p>AI contains ML, ML contains deep learning, and deep learning powers generative AI.</p>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>AI</th><td>Machines doing tasks that normally need human intelligence</td></tr>
+                        <tr><th>ML</th><td>AI that learns patterns from data instead of following fixed rules</td></tr>
+                        <tr><th>Deep learning</th><td>ML that uses neural networks with many layers</td></tr>
+                        <tr><th>Generative AI</th><td>Deep learning that creates new text, images, audio, video or code</td></tr>
+                        <tr><th>Agentic AI</th><td>Systems that plan, use tools and work toward a goal with limited supervision</td></tr>
+                        <tr><th>Algorithm and model</th><td>The algorithm is the learning method. The model is what training produces.</td></tr>
+                        <tr><th>Training and inference</th><td>Training learns from data. Inference uses the trained model on new data.</td></tr>
+                        <tr><th>Computer vision, NLP</th><td>AI that understands images and video, and AI that understands language</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Types of data</h3>
+                <ul>
+                    <li><strong>Labeled</strong> data includes the correct answer. <strong>Unlabeled</strong> data doesn't.</li>
+                    <li><strong>Structured</strong> data fits in rows and columns. <strong>Unstructured</strong> data, such as text, images and audio, doesn't.</li>
+                </ul>
+
+                <h3>Types of learning</h3>
+                <div class="table wide"><table>
+                    <thead><tr><th>Type</th><th>Data</th><th>Use it to</th><th>Example</th></tr></thead>
+                    <tbody>
+                        <tr><th>Supervised</th><td>Labeled</td><td>Predict a known kind of answer</td><td>Spam detection, house prices</td></tr>
+                        <tr><th>Unsupervised</th><td>Unlabeled</td><td>Find hidden groups or outliers</td><td>Customer segments, odd transactions</td></tr>
+                        <tr><th>Reinforcement</th><td>Rewards and penalties</td><td>Learn by trial and error</td><td>Robotics, games</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Choosing a technique</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>Regression</th><td>How much, or how many?</td></tr>
+                        <tr><th>Classification</th><td>Which category? Yes or no?</td></tr>
+                        <tr><th>Clustering</th><td>Which items are alike, when there are no labels?</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Types of inference</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>Real-time</th><td>Steady traffic that needs an answer right away</td></tr>
+                        <tr><th>Serverless</th><td>Uneven traffic with quiet gaps, where a cold start is fine</td></tr>
+                        <tr><th>Asynchronous</th><td>Large inputs or long processing. Requests wait in a queue.</td></tr>
+                        <tr><th>Batch</th><td>A whole dataset at once, with no live endpoint</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>When not to use AI</h3>
+                <ul>
+                    <li>You need one exact, guaranteed answer. Use rules or code.</li>
+                    <li>A simple rule already solves the problem.</li>
+                    <li>It costs more than it's worth, or there isn't enough good data.</li>
+                </ul>
+                <div class="mixup"><p><strong>Traditional ML or a foundation model?</strong> Use traditional ML for structured data, a narrow task, or decisions you have to explain. Use a foundation model for language, content, or many tasks at once.</p></div>
+
+                <h3>AWS AI services</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>SageMaker AI</th><td>Build, train and deploy your own ML models</td></tr>
+                        <tr><th>Bedrock</th><td>Use foundation models through an API</td></tr>
+                        <tr><th>Transcribe, Polly</th><td>Speech to text, and text to speech</td></tr>
+                        <tr><th>Translate</th><td>One language to another</td></tr>
+                        <tr><th>Comprehend</th><td>Sentiment, names and key phrases in text</td></tr>
+                        <tr><th>Lex</th><td>Voice and text chatbots</td></tr>
+                        <tr><th>Rekognition</th><td>Images and video</td></tr>
+                        <tr><th>Textract</th><td>Text, forms and tables from scanned documents</td></tr>
+                        <tr><th>Personalize</th><td>Recommendations</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>The ML pipeline</h3>
+                <ol>
+                    <li><strong>Collect data</strong> with S3 and Glue.</li>
+                    <li><strong>Explore and prepare it</strong> with Glue DataBrew or SageMaker Data Wrangler.</li>
+                    <li><strong>Engineer features.</strong> SageMaker Feature Store saves and shares them.</li>
+                    <li><strong>Train and tune</strong> in SageMaker AI.</li>
+                    <li><strong>Evaluate</strong> quality and bias.</li>
+                    <li><strong>Deploy</strong> to a SageMaker endpoint, or use Bedrock for foundation models.</li>
+                    <li><strong>Monitor,</strong> and retrain when quality drops.</li>
+                </ol>
+                <p><strong>MLOps</strong> makes this repeatable: track experiments, automate the steps, version data and models, monitor and retrain. <strong>Data drift</strong> means the inputs changed. <strong>Model drift</strong> means the predictions got worse.</p>
+                <p>Older material uses SageMaker Clarify for bias and explanations, and SageMaker Model Monitor for drift. AWS has closed both to new customers, but it's still worth knowing what they do.</p>
+
+                <h3>Metrics</h3>
+                <div class="table wide"><table>
+                    <thead><tr><th>Metric</th><th>What it tells you</th><th>Use it when</th></tr></thead>
+                    <tbody>
+                        <tr><th>Accuracy</th><td>Share of all predictions that are right</td><td>Classes are balanced</td></tr>
+                        <tr><th>Precision</th><td>Of the predicted positives, how many were right</td><td>False alarms are costly, such as blocking good email</td></tr>
+                        <tr><th>Recall</th><td>Of the actual positives, how many were found</td><td>Misses are costly, such as disease or fraud</td></tr>
+                        <tr><th>F1 score</th><td>A balance of precision and recall</td><td>Classes are imbalanced</td></tr>
+                        <tr><th>AUC</th><td>How well the model separates classes</td><td>Comparing classifiers</td></tr>
+                        <tr><th>RMSE, MAE</th><td>How far off the predictions are</td><td>Regression</td></tr>
+                    </tbody>
+                </table></div>
+                <p>Business metrics are separate: cost per user, development cost, customer feedback and return on investment.</p>
+            </section>
+
+            <section id="genai">
+                <h2>2. Generative AI basics</h2>
+                <p class="weight">24% of the scored exam</p>
+
+                <h3>Core terms</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>Foundation model</th><td>A large model trained on broad data that you can reuse for many tasks</td></tr>
+                        <tr><th>LLM</th><td>A foundation model for text, usually built on the transformer architecture</td></tr>
+                        <tr><th>Transformer</th><td>A design that uses attention to weigh how words relate to each other</td></tr>
+                        <tr><th>Token</th><td>The unit of text a model reads and bills by, roughly four characters in English</td></tr>
+                        <tr><th>Context window</th><td>The most tokens a model can handle in one request</td></tr>
+                        <tr><th>Embedding</th><td>A list of numbers that captures meaning. Similar meanings sit close together.</td></tr>
+                        <tr><th>Chunking</th><td>Splitting documents into pieces small enough to search and fit in a prompt</td></tr>
+                        <tr><th>Multi-modal</th><td>Handles more than one kind of data, such as text and images</td></tr>
+                        <tr><th>Diffusion model</th><td>Creates images by removing noise step by step</td></tr>
+                        <tr><th>Prompt engineering</th><td>Wording the request to get a better answer</td></tr>
+                        <tr><th>Context engineering</th><td>Choosing everything the model sees: instructions, history, documents, tools and memory</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Foundation model lifecycle</h3>
+                <p>Select data, select a model, pre-train, fine-tune, evaluate, deploy, then collect feedback and improve. Pre-training costs the most.</p>
+
+                <h3>Agentic AI</h3>
+                <p>An agent is a model that can plan, call tools, check the results and keep going until the task is done.</p>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>Tool use</th><td>The agent calls APIs, databases or functions to get data or act</td></tr>
+                        <tr><th>Memory</th><td>Short-term covers the current session. Long-term lasts across sessions.</td></tr>
+                        <tr><th>MCP</th><td>Model Context Protocol, an open standard for connecting agents to tools and data</td></tr>
+                        <tr><th>Multi-agent system</th><td>Several specialized agents split a complex job</td></tr>
+                        <tr><th>Supervisor pattern</th><td>One agent hands work to others and combines the results</td></tr>
+                        <tr><th>Orchestration</th><td>Controls the order, branching and hand-offs between steps</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Limits</h3>
+                <div class="table wide"><table>
+                    <thead><tr><th>Limit</th><th>What it means</th><th>How to reduce it</th></tr></thead>
+                    <tbody>
+                        <tr><th>Hallucination</th><td>Confident but false output</td><td>RAG, grounding checks, human review</td></tr>
+                        <tr><th>Nondeterminism</th><td>Same prompt, different answers</td><td>Lower temperature, testing</td></tr>
+                        <tr><th>Low interpretability</th><td>Hard to say why it answered that way</td><td>A simpler model where explanations are required</td></tr>
+                        <tr><th>Knowledge cutoff</th><td>Doesn't know recent or private information</td><td>RAG, tools</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Choosing a model</h3>
+                <p>Compare modality, capability, latency, cost, context window, languages, compliance and customization. Start with the smallest model that does the job.</p>
+                <p>To measure business value, look at return on investment, efficiency, conversion rate, revenue per user and customer lifetime value.</p>
+
+                <h3>AWS services for generative AI</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>Bedrock</th><td>One API for models from Amazon and other providers</td></tr>
+                        <tr><th>Nova</th><td>Amazon's own foundation models</td></tr>
+                        <tr><th>SageMaker JumpStart</th><td>Find, deploy and tune pre-trained models</td></tr>
+                        <tr><th>Bedrock AgentCore</th><td>Run agents securely at scale, with any framework or model</td></tr>
+                        <tr><th>Strands Agents</th><td>An open source SDK for building agents in code</td></tr>
+                        <tr><th>Kiro</th><td>An AI development environment. AWS points Amazon Q Developer IDE users to it.</td></tr>
+                        <tr><th>Amazon Quick</th><td>For business users: chat with company data, dashboards and automation</td></tr>
+                        <tr><th>AWS Transform</th><td>Modernize and migrate older systems with agents</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Cost</h3>
+                <p>You pay for input and output tokens, and output usually costs more. Long prompts, long answers and bigger models all add cost and latency.</p>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>On-demand</th><td>Variable or unpredictable use</td></tr>
+                        <tr><th>Batch</th><td>Work that can wait, at half the on-demand price on select models</td></tr>
+                        <tr><th>Provisioned or reserved</th><td>Steady, high volume that needs guaranteed throughput</td></tr>
+                        <tr><th>Prompt caching</th><td>Prompts that repeat the same long context</td></tr>
+                    </tbody>
+                </table></div>
+            </section>
+
+            <section id="apps">
+                <h2>3. Building with foundation models</h2>
+                <p class="weight">28% of the scored exam</p>
+
+                <h3>Inference parameters</h3>
+                <div class="table wide"><table>
+                    <thead><tr><th>Setting</th><th>Low</th><th>High</th></tr></thead>
+                    <tbody>
+                        <tr><th>Temperature</th><td>Focused and consistent, for facts and code</td><td>Varied and creative, for ideas and stories</td></tr>
+                        <tr><th>Top-p</th><td>Picks from the smallest set of likely words</td><td>Considers a wider set</td></tr>
+                        <tr><th>Top-k</th><td>Considers only a few tokens</td><td>Considers many tokens</td></tr>
+                        <tr><th>Maximum tokens</th><td>Shorter and cheaper, but may cut off</td><td>Longer and more expensive</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>RAG</h3>
+                <p>Retrieval Augmented Generation finds relevant documents and adds them to the prompt before the model answers. It cuts down on hallucinations, works with private or current data, and lets the answer cite sources. The model doesn't change, so updating the documents updates the answers.</p>
+                <div class="diagram"><svg viewBox="0 0 668 268" role="img" aria-label="How RAG works. Once: documents are split into chunks, turned into embeddings and stored in a vector database. For every question: the question is embedded, the best chunks are found and added to the prompt, and the model answers with sources.">
+                    <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8"/></marker></defs>
+                    <text class="step" x="1" y="12">Prepare the documents once</text>
+                    <rect x="1" y="22" width="140" height="42" rx="7"/><text x="71" y="48">Your documents</text><rect x="176" y="22" width="140" height="42" rx="7"/><text x="246" y="48">Split into chunks</text><rect x="351" y="22" width="140" height="42" rx="7"/><text x="421" y="48">Create embeddings</text><rect x="526" y="22" width="140" height="42" rx="7" class="key"/><text x="596" y="48">Vector database</text>
+                    <text class="step" x="1" y="100">Then, for every question</text>
+                    <rect x="1" y="110" width="140" height="42" rx="7"/><text x="71" y="136">User question</text><rect x="176" y="110" width="140" height="42" rx="7"/><text x="246" y="136">Embed question</text><rect x="351" y="110" width="140" height="42" rx="7"/><text x="421" y="136">Find best chunks</text>
+                    <rect x="1" y="204" width="140" height="42" rx="7"/><text x="71" y="230">Answer with sources</text><rect x="176" y="204" width="140" height="42" rx="7"/><text x="246" y="230">Model answers</text><rect x="351" y="204" width="140" height="42" rx="7"/><text x="421" y="230">Add to the prompt</text>
+                    <g><path d="M141 43 H175" marker-end="url(#tip)"/><path d="M316 43 H350" marker-end="url(#tip)"/><path d="M491 43 H525" marker-end="url(#tip)"/><path d="M596 64 V131 H492" marker-end="url(#tip)"/><path d="M141 131 H175" marker-end="url(#tip)"/><path d="M316 131 H350" marker-end="url(#tip)"/><path d="M421 152 V203" marker-end="url(#tip)"/><path d="M351 225 H317" marker-end="url(#tip)"/><path d="M176 225 H142" marker-end="url(#tip)"/></g>
+                </svg></div>
+                <p><strong>Bedrock Knowledge Bases</strong> is the managed way to do this on AWS. These services can store the embeddings:</p>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>OpenSearch Service</th><td>Search at scale, or keyword plus vector search</td></tr>
+                        <tr><th>Aurora, RDS for PostgreSQL</th><td>Your data is already in PostgreSQL</td></tr>
+                        <tr><th>Neptune</th><td>Relationships matter, as in a knowledge graph</td></tr>
+                        <tr><th>DocumentDB</th><td>Your app uses MongoDB-style documents</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Customizing a model, cheapest first</h3>
+                <div class="table wide"><table>
+                    <thead><tr><th>Method</th><th>What it does</th><th>Changes the model?</th><th>Use it when</th></tr></thead>
+                    <tbody>
+                        <tr><th>In-context learning</th><td>Puts examples in the prompt</td><td>No</td><td>You want a quick start</td></tr>
+                        <tr><th>RAG</th><td>Adds retrieved documents to the prompt</td><td>No</td><td>Facts are private or change often</td></tr>
+                        <tr><th>Fine-tuning</th><td>Trains on labeled examples</td><td>Yes</td><td>You need a consistent style, format or skill</td></tr>
+                        <tr><th>Continued pre-training</th><td>Trains on a lot of unlabeled text from one field</td><td>Yes</td><td>The model must learn a field's language</td></tr>
+                        <tr><th>Pre-training from scratch</th><td>Builds a new model</td><td>New model</td><td>Nothing else works</td></tr>
+                    </tbody>
+                </table></div>
+                <p><strong>Distillation</strong> trains a small &ldquo;student&rdquo; model on a large &ldquo;teacher&rdquo; model's answers. You pay for training up front and get a faster, cheaper model.</p>
+                <div class="mixup"><p><strong>RAG or an agent?</strong> RAG finds information and answers. An agent acts, such as checking an order and then issuing a refund.</p></div>
+
+                <h3>Writing prompts</h3>
+                <p>A good prompt has an instruction, context, the input data and the output format you want. A negative prompt says what to leave out.</p>
+                <div class="table wide"><table>
+                    <thead><tr><th>Technique</th><th>What you give it</th><th>Good for</th></tr></thead>
+                    <tbody>
+                        <tr><th>Zero-shot</th><td>No examples</td><td>Simple, common tasks</td></tr>
+                        <tr><th>Single-shot</th><td>One example</td><td>Showing a format</td></tr>
+                        <tr><th>Few-shot</th><td>Several examples</td><td>Consistent or specialized output</td></tr>
+                        <tr><th>Chain-of-thought</th><td>A request to reason step by step</td><td>Math, logic, multi-step problems</td></tr>
+                        <tr><th>Prompt template</th><td>A reusable prompt with variables</td><td>Repeated tasks</td></tr>
+                    </tbody>
+                </table></div>
+                <p>Be specific, keep instructions separate from data, and test variations. <strong>Bedrock Prompt Management</strong> stores and versions prompts.</p>
+
+                <h3>Prompt risks</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>Exposure</th><td>Sensitive data or the system prompt leaks</td></tr>
+                        <tr><th>Poisoning</th><td>Harmful data is planted in training data or retrieved content</td></tr>
+                        <tr><th>Hijacking</th><td>Input overrides your instructions. Also called prompt injection, and it can be hidden in a document.</td></tr>
+                        <tr><th>Jailbreaking</th><td>A user tricks the model past its safety rules</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Training and fine-tuning</h3>
+                <ul>
+                    <li><strong>Instruction tuning:</strong> trains on instruction and response pairs so the model follows directions</li>
+                    <li><strong>Domain adaptation:</strong> trains on data from one field, such as medicine or law</li>
+                    <li><strong>Transfer learning:</strong> reuses what a model learned on one task for a related one</li>
+                    <li><strong>RLHF:</strong> people rank answers, and the model learns to prefer the better ones</li>
+                </ul>
+                <p>Good tuning data is well labeled, governed and representative of real use. Quality matters more than quantity.</p>
+
+                <h3>Evaluating results</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>Human evaluation</th><td>Tone, helpfulness and nuance. Slow and costly.</td></tr>
+                        <tr><th>Benchmark datasets</th><td>Comparing models on a standard test</td></tr>
+                        <tr><th>LLM-as-a-judge</th><td>One model scores another's answers, which scales better than people</td></tr>
+                        <tr><th>ROUGE</th><td>Summaries, compared with a reference</td></tr>
+                        <tr><th>BLEU</th><td>Translations, compared with a reference</td></tr>
+                        <tr><th>BERTScore</th><td>Similar meaning, even when the words differ</td></tr>
+                        <tr><th>Perplexity</th><td>How well a model predicts text. Lower is better.</td></tr>
+                    </tbody>
+                </table></div>
+                <p>Test the whole application too. For RAG, check that it found the right documents and stuck to them. For agents, check that the task was finished with the right tools. Bedrock can run automatic, human and LLM-as-a-judge evaluations.</p>
+            </section>
+
+            <section id="responsible">
+                <h2>4. Responsible AI</h2>
+                <p class="weight">14% of the scored exam</p>
+
+                <h3>What responsible AI looks like</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>Fairness</th><td>Doesn't put any group at a disadvantage</td></tr>
+                        <tr><th>Inclusivity</th><td>Works for people of all backgrounds and abilities</td></tr>
+                        <tr><th>Robustness</th><td>Stays reliable with unusual or hostile input</td></tr>
+                        <tr><th>Safety</th><td>Avoids causing harm</td></tr>
+                        <tr><th>Veracity</th><td>Gives truthful, accurate output</td></tr>
+                        <tr><th>Transparency</th><td>People know how it works and that AI is involved</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Bedrock Guardrails</h3>
+                <p>Guardrails check both prompts and responses, and the same rules can work across different models.</p>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>Content filters</th><td>Block hate, insults, sexual content, violence, misconduct and prompt attacks</td></tr>
+                        <tr><th>Denied topics</th><td>Block subjects you define, such as investment advice</td></tr>
+                        <tr><th>Word filters</th><td>Block specific words or phrases</td></tr>
+                        <tr><th>Sensitive information</th><td>Block or mask personal information</td></tr>
+                        <tr><th>Contextual grounding</th><td>Flag answers the source doesn't support, or that miss the question</td></tr>
+                        <tr><th>Automated Reasoning</th><td>Check answers against logical rules you define</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Bias and variance</h3>
+                <div class="table wide"><table>
+                    <thead><tr><th>Problem</th><th>Sign</th><th>Common fix</th></tr></thead>
+                    <tbody>
+                        <tr><th>High bias (underfitting)</th><td>Poor on training data and new data</td><td>A more complex model, better features</td></tr>
+                        <tr><th>High variance (overfitting)</th><td>Great on training data, poor on new data</td><td>More data, a simpler model, regularization</td></tr>
+                        <tr><th>Unfair bias</th><td>Worse results for one group of people</td><td>Representative data, testing by group</td></tr>
+                    </tbody>
+                </table></div>
+                <p>&ldquo;Bias&rdquo; has two meanings here: underfitting, or unfairness to a group. To find problems, check label quality, run human audits and compare results by group.</p>
+
+                <h3>Legal and business risks</h3>
+                <ul>
+                    <li>Output that looks like someone else's protected work</li>
+                    <li>Unfair treatment that breaks discrimination law</li>
+                    <li>False statements that mislead people</li>
+                    <li>Harm to users, and the loss of trust that follows</li>
+                </ul>
+
+                <h3>Transparency and explainability</h3>
+                <p>Transparency is about how a model works and was built. Explainability is about why it gave a particular result. Linear regression and decision trees are easy to explain. Deep neural networks and LLMs aren't, but they do better on complex tasks.</p>
+                <ul>
+                    <li><strong>SageMaker Model Cards</strong> record a model's intended use, training details and limits.</li>
+                    <li><strong>Open source models</strong> can show more about their code, data and license.</li>
+                    <li><strong>Human-centered design</strong> means explaining results in terms people understand, saying when AI made a decision, and keeping people involved in high-stakes ones.</li>
+                </ul>
+                <p>A responsible choice is also a small one. The smallest model that does the job uses less energy and costs less.</p>
+            </section>
+
+            <section id="security">
+                <h2>5. Security, compliance and governance</h2>
+                <p class="weight">14% of the scored exam</p>
+                <p>AWS secures the cloud itself. You secure what you put in it: your data, access, prompts and settings.</p>
+
+                <h3>Security services</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>IAM</th><td>Controls who can do what. Use roles and least privilege.</td></tr>
+                        <tr><th>KMS</th><td>Manages encryption keys</td></tr>
+                        <tr><th>Macie</th><td>Finds sensitive data in S3</td></tr>
+                        <tr><th>PrivateLink</th><td>Reaches AWS services without the public internet</td></tr>
+                        <tr><th>Secrets Manager</th><td>Stores and rotates passwords and API keys</td></tr>
+                        <tr><th>AgentCore Identity</th><td>Manages how agents sign in to other systems</td></tr>
+                        <tr><th>Policy in AgentCore</th><td>Checks an agent's tool calls against your rules before they run</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Looking after data</h3>
+                <ul>
+                    <li><strong>Quality:</strong> check that it's complete, accurate and current</li>
+                    <li><strong>Privacy:</strong> mask or remove personal details</li>
+                    <li><strong>Access:</strong> give each person or role only what they need</li>
+                    <li><strong>Lineage:</strong> record where data came from and how it changed</li>
+                    <li><strong>Catalog:</strong> keep a searchable inventory, such as the Glue Data Catalog</li>
+                    <li><strong>Residency and retention:</strong> know where data is kept, and for how long</li>
+                </ul>
+
+                <h3>Risks and defenses</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>Prompt injection</th><td>Input checks, guardrails, limited permissions for agents</td></tr>
+                        <tr><th>Data leakage</th><td>Filters for personal data, access control</td></tr>
+                        <tr><th>Toxic output</th><td>Content filters, output checks</td></tr>
+                        <tr><th>Hallucination</th><td>RAG, output checks, confidence scores, human review</td></tr>
+                        <tr><th>No record of activity</th><td>CloudTrail and Bedrock model invocation logging</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Governance services</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>CloudTrail</th><td>Who did what, and when?</td></tr>
+                        <tr><th>Config</th><td>How is this set up, and did it change?</td></tr>
+                        <tr><th>Inspector</th><td>Does this have software vulnerabilities?</td></tr>
+                        <tr><th>Artifact</th><td>Where are AWS's compliance reports?</td></tr>
+                        <tr><th>Trusted Advisor</th><td>What should I improve?</td></tr>
+                        <tr><th>CloudWatch</th><td>How is it performing?</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Generative AI Security Scoping Matrix</h3>
+                <p>It sorts AI use into five scopes. Your responsibility grows with each one.</p>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>1. Consumer app</th><td>Staff use a public AI chatbot</td></tr>
+                        <tr><th>2. Enterprise app</th><td>You buy business software with AI built in</td></tr>
+                        <tr><th>3. Pre-trained model</th><td>You build an app on a Bedrock model</td></tr>
+                        <tr><th>4. Fine-tuned model</th><td>You tune an existing model with your data</td></tr>
+                        <tr><th>5. Self-trained model</th><td>You train your own model from scratch</td></tr>
+                    </tbody>
+                </table></div>
+                <p>Governance itself is mostly habit: set policies, review on a schedule, publish your standards and train your teams. Outside rules and standards include ISO/IEC 42001, SOC reports, GDPR, HIPAA and the EU AI Act.</p>
+            </section>
+
+            <section id="lookup">
+                <h2>Quick lookup</h2>
+                <p class="weight">If you need this, reach for that</p>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>Answers from documents that change often</th><td>RAG with Bedrock Knowledge Bases</td></tr>
+                        <tr><th>A consistent tone or format</th><td>Fine-tuning</td></tr>
+                        <tr><th>A smaller, cheaper model with most of the quality</th><td>Distillation</td></tr>
+                        <tr><th>The same long context, over and over</th><td>Prompt caching</td></tr>
+                        <tr><th>More consistent answers</th><td>Low temperature</td></tr>
+                        <tr><th>Step-by-step reasoning</th><td>Chain-of-thought</td></tr>
+                        <tr><th>A standard way to connect agents to tools</th><td>MCP</td></tr>
+                        <tr><th>Limits on what an agent's tools can do</th><td>Policy in AgentCore</td></tr>
+                        <tr><th>A chatbot that avoids a topic or hides personal data</th><td>Bedrock Guardrails</td></tr>
+                        <tr><th>Millions of records processed overnight</th><td>Batch inference</td></tr>
+                        <tr><th>Large inputs that take a while</th><td>Asynchronous inference</td></tr>
+                        <tr><th>Private access to Bedrock</th><td>PrivateLink</td></tr>
+                        <tr><th>A record of a model's intended use</th><td>SageMaker Model Cards</td></tr>
+                        <tr><th>A decision you have to explain</th><td>A simple, interpretable model</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Easy to mix up</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>Bedrock, SageMaker AI</th><td>Use ready-made models, or build your own</td></tr>
+                        <tr><th>RAG, fine-tuning</th><td>Adds facts to the prompt, or changes how the model behaves</td></tr>
+                        <tr><th>Precision, recall</th><td>Avoid false alarms, or avoid misses</td></tr>
+                        <tr><th>ROUGE, BLEU</th><td>Summaries, or translation</td></tr>
+                        <tr><th>Hijacking, jailbreaking</th><td>Overrides your instructions, or gets past safety rules</td></tr>
+                        <tr><th>Macie, Guardrails</th><td>Personal data in S3, or in prompts and responses</td></tr>
+                        <tr><th>Comprehend, Textract</th><td>Understands text, or pulls it out of documents</td></tr>
+                        <tr><th>Kiro, Amazon Quick</th><td>For developers, or for business users</td></tr>
+                        <tr><th>Strands, AgentCore</th><td>Build the agent, or run it in production</td></tr>
+                    </tbody>
+                </table></div>
+                <p>New to AWS? Start with my <a href="/notes/cloud-practitioner/">Cloud Practitioner notes</a>.</p>
+                <p>Found a mistake? Email me at <a href="mailto:mail@atulbhardwaj.com">mail@atulbhardwaj.com</a>.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer><a href="/">atulbhardwaj.com</a></footer>
+
+</body>
+</html>

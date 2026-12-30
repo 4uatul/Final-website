@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Cloud Practitioner notes (CLF-C02) | Atul Bhardwaj</title>
+    <meta name="description" content="Plain-English study notes for the AWS Certified Cloud Practitioner exam (CLF-C02), covering all four domains with comparison tables.">
+    <link rel="canonical" href="https://atulbhardwaj.com/notes/cloud-practitioner/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://atulbhardwaj.com/notes/cloud-practitioner/">
+    <meta property="og:title" content="AWS Cloud Practitioner notes (CLF-C02)">
+    <meta property="og:description" content="Plain-English study notes covering all four domains, with comparison tables.">
+    <meta property="og:image" content="https://atulbhardwaj.com/og-image.jpg?v=4">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/notes/notes.css">
+</head>
+<body>
+
+    <div class="top">
+        <div>
+            <a href="/">Atul <span>Bhardwaj</span></a>
+            <a href="/#notes" class="back">Back to site</a>
+        </div>
+    </div>
+
+    <div class="page">
+        <header>
+            <h1>AWS Cloud Practitioner notes</h1>
+            <p>I wrote these in fall 2025, one domain at a time, then cut them down to the parts worth keeping: what each thing is, when you'd use it, and what it gets confused with.</p>
+            <p class="meta">Exam version CLF-C02. Last updated December 30, 2026. These are my personal notes, not official AWS material. AWS changes often, so check the <a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html">official exam guide</a> before you book.</p>
+        </header>
+
+        <nav class="toc" aria-label="On this page">
+            <ul>
+                <li><a href="#exam">The exam</a></li>
+                <li><a href="#concepts">1. Cloud concepts</a><span>24%</span></li>
+                <li><a href="#security">2. Security and compliance</a><span>30%</span></li>
+                <li><a href="#services">3. Technology and services</a><span>34%</span></li>
+                <li><a href="#billing">4. Billing, pricing and support</a><span>12%</span></li>
+                <li><a href="#lookup">Quick lookup</a></li>
+                <li><a href="#missing">What's not here</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="exam">
+                <h2>The exam</h2>
+                <ul>
+                    <li>65 questions in 90 minutes. 50 count toward your score and 15 don't, but you can't tell which.</li>
+                    <li>You need 700 out of 1,000. You don't have to pass each domain separately.</li>
+                    <li>There's no penalty for guessing, so answer everything.</li>
+                </ul>
+            </section>
+
+            <section id="concepts">
+                <h2>1. Cloud concepts</h2>
+                <p class="weight">24% of the scored exam</p>
+
+                <h3>Why companies move to the cloud</h3>
+                <p>Think of buying in bulk at Costco. One company can't get a good price on one server, but AWS buys at a huge scale and passes some of the savings on. That's <strong>economies of scale</strong>.</p>
+                <p>The other big idea is <strong>trading fixed expense for variable expense</strong>, also called CapEx for OpEx. CapEx is a yearly gym membership: you pay $1,200 up front, even if you go twice. OpEx is paying $10 per visit: when you stop going, you stop paying.</p>
+
+                <h3>Regions, Availability Zones and edge locations</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>Region</th><td>A geographic area, such as US East (Ohio). Choose one based on compliance, distance to users, available services and price.</td></tr>
+                        <tr><th>Availability Zone</th><td>One or more separate data centers inside a Region, with their own power and networking. If one fails, the others keep running.</td></tr>
+                        <tr><th>Edge location</th><td>A site close to users where CloudFront caches content so it loads faster.</td></tr>
+                    </tbody>
+                </table></div>
+                <p>Use several AZs to stay available. Use several Regions for disaster recovery, data residency rules, or users who are far apart.</p>
+
+                <h3>Three benefits that sound alike</h3>
+                <div class="table"><table>
+                    <thead><tr><th>Benefit</th><th>What it means</th><th>Think of</th></tr></thead>
+                    <tbody>
+                        <tr><th>High availability</th><td>The app stays up when something breaks</td><td>A spare tire</td></tr>
+                        <tr><th>Elasticity</th><td>Capacity grows and shrinks with demand</td><td>An accordion</td></tr>
+                        <tr><th>Agility</th><td>You can try an idea quickly and cheaply</td><td>A food truck instead of a restaurant</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>The six Well-Architected pillars</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>Operational excellence</th><td>Automate, make small reversible changes, learn from failures</td></tr>
+                        <tr><th>Security</th><td>Control access, encrypt data, keep logs</td></tr>
+                        <tr><th>Reliability</th><td>Recover from failure and meet demand</td></tr>
+                        <tr><th>Performance efficiency</th><td>Use the right resource for the job</td></tr>
+                        <tr><th>Cost optimization</th><td>Don't pay for what you don't need</td></tr>
+                        <tr><th>Sustainability</th><td>Reduce the environmental impact of what you run</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>The 7 Rs of migration</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>Retire</th><td>Turn it off. Nobody needs it.</td></tr>
+                        <tr><th>Retain</th><td>Leave it where it is for now</td></tr>
+                        <tr><th>Rehost</th><td>Lift and shift: move it as it is</td></tr>
+                        <tr><th>Relocate</th><td>Move many servers at once to a cloud version of the same platform</td></tr>
+                        <tr><th>Repurchase</th><td>Switch to a different product, usually SaaS</td></tr>
+                        <tr><th>Replatform</th><td>Make a few improvements on the way, such as moving a database to RDS</td></tr>
+                        <tr><th>Refactor</th><td>Redesign it to be cloud-native. The most work, and the most benefit.</td></tr>
+                    </tbody>
+                </table></div>
+            </section>
+
+            <section id="security">
+                <h2>2. Security and compliance</h2>
+                <p class="weight">30% of the scored exam</p>
+
+                <h3>Shared responsibility</h3>
+                <p>It works like renting an apartment. The landlord (AWS) looks after the building: the structure, the wiring, the front gate. You look after what's inside: your belongings, locking your door, and who gets a key.</p>
+                <p>AWS handles security <strong>of</strong> the cloud. You handle security <strong>in</strong> the cloud. Where the line falls depends on the service:</p>
+                <div class="table wide"><table>
+                    <thead><tr><th></th><th>EC2</th><th>RDS</th><th>S3 and Lambda</th></tr></thead>
+                    <tbody>
+                        <tr><th>Buildings and hardware</th><td>AWS</td><td>AWS</td><td>AWS</td></tr>
+                        <tr><th>Operating system patches</th><td>You</td><td>AWS</td><td>AWS</td></tr>
+                        <tr><th>Database software patches</th><td>You, if you install one</td><td>AWS</td><td>Not applicable</td></tr>
+                        <tr><th>Your data and who can access it</th><td>You</td><td>You</td><td>You</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>IAM</h3>
+                <p>IAM controls who can do what in your account. It's global and free.</p>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>User</th><td>One person or application with long-term credentials</td></tr>
+                        <tr><th>Group</th><td>A set of users who share permissions. Change the group once instead of changing 50 people.</td></tr>
+                        <tr><th>Role</th><td>Temporary credentials that a person, app or AWS service can take on</td></tr>
+                        <tr><th>Policy</th><td>A JSON document that says what's allowed or denied</td></tr>
+                    </tbody>
+                </table></div>
+                <ul>
+                    <li><strong>Protect the root user.</strong> Turn on MFA, don't create access keys for it, and don't use it day to day. Some tasks need it, such as closing a standalone account.</li>
+                    <li><strong>Give least privilege.</strong> Start with nothing and add only what's needed.</li>
+                    <li><strong>Use roles for applications.</strong> If EC2 needs to read from S3, attach a role. Never put access keys in code.</li>
+                    <li><strong>Use temporary credentials for people too.</strong> AWS recommends IAM Identity Center over a separate IAM user for each person.</li>
+                </ul>
+
+                <h3>Security services</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>GuardDuty</th><td>Watches activity and flags threats, such as a compromised instance</td></tr>
+                        <tr><th>Inspector</th><td>Scans for software vulnerabilities and unintended network exposure</td></tr>
+                        <tr><th>Macie</th><td>Finds sensitive data, such as card numbers, in S3</td></tr>
+                        <tr><th>Security Hub</th><td>Brings findings from the other services into one place</td></tr>
+                        <tr><th>Shield</th><td>Protects against DDoS. Standard is free and automatic, Advanced is paid.</td></tr>
+                        <tr><th>WAF</th><td>Filters web requests, such as SQL injection attempts</td></tr>
+                        <tr><th>Secrets Manager</th><td>Stores passwords and API keys, and can rotate them</td></tr>
+                        <tr><th>KMS</th><td>Creates and controls encryption keys</td></tr>
+                    </tbody>
+                </table></div>
+                <div class="mixup"><p><strong>GuardDuty or Inspector?</strong> GuardDuty tells you someone may be breaking in. Inspector tells you a window was left open.</p></div>
+
+                <h3>Compliance and governance</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>Artifact</th><td>Download AWS compliance reports, such as SOC and ISO</td></tr>
+                        <tr><th>CloudTrail</th><td>Records who did what, when and from where. You get 90 days of event history by default. Create a trail to keep more in S3.</td></tr>
+                        <tr><th>Config</th><td>Tracks how resources are set up and checks them against your rules</td></tr>
+                        <tr><th>Organizations</th><td>Manages many accounts. Service control policies cap what each account can do.</td></tr>
+                        <tr><th>Trusted Advisor</th><td>Recommends improvements for cost, security, performance and more</td></tr>
+                    </tbody>
+                </table></div>
+                <div class="mixup"><p><strong>CloudTrail or Config?</strong> CloudTrail answers &ldquo;who deleted the bucket?&rdquo; Config answers &ldquo;is this bucket set up the way we require?&rdquo;</p></div>
+
+                <h3>Encryption</h3>
+                <p><strong>At rest</strong> protects stored data. <strong>In transit</strong> protects data moving over a network, usually with TLS. S3 encrypts every new object by default, so the choice is about who controls the key:</p>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>SSE-S3</th><td>S3 manages the keys. This is the default.</td></tr>
+                        <tr><th>SSE-KMS</th><td>Keys live in KMS, so you can control and audit their use</td></tr>
+                        <tr><th>SSE-C</th><td>You supply the key with each request, and AWS doesn't store it</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Security groups and network ACLs</h3>
+                <div class="table wide"><table>
+                    <thead><tr><th></th><th>Security group</th><th>Network ACL</th></tr></thead>
+                    <tbody>
+                        <tr><th>Protects</th><td>An instance</td><td>A subnet</td></tr>
+                        <tr><th>Rules</th><td>Allow only</td><td>Allow and deny</td></tr>
+                        <tr><th>Return traffic</th><td>Allowed automatically (stateful)</td><td>Needs its own rule (stateless)</td></tr>
+                        <tr><th>Rule order</th><td>All rules are checked</td><td>Lowest number first</td></tr>
+                    </tbody>
+                </table></div>
+                <p>To block one specific IP address, use a network ACL. Security groups can't deny.</p>
+            </section>
+
+            <section id="services">
+                <h2>3. Technology and services</h2>
+                <p class="weight">34% of the scored exam</p>
+
+                <h3>Compute</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>EC2</th><td>Virtual servers you control fully</td></tr>
+                        <tr><th>Lambda</th><td>Runs code when something happens, with no servers to manage. A run can last up to 30 minutes for most functions. Older material says 15.</td></tr>
+                        <tr><th>Fargate</th><td>Runs containers without managing servers</td></tr>
+                        <tr><th>Elastic Beanstalk</th><td>You upload a web app, and it sets up the servers, load balancer and scaling</td></tr>
+                        <tr><th>Lightsail</th><td>A simple server at a predictable monthly price</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Ways to pay for EC2</h3>
+                <div class="table wide"><table>
+                    <thead><tr><th>Option</th><th>Discount</th><th>Good for</th></tr></thead>
+                    <tbody>
+                        <tr><th>On-Demand</th><td>None</td><td>Short or unpredictable work</td></tr>
+                        <tr><th>Reserved Instances</th><td>Up to 72%</td><td>Steady use for 1 or 3 years</td></tr>
+                        <tr><th>Savings Plans</th><td>Up to 72%</td><td>Steady spend, with room to change instance types</td></tr>
+                        <tr><th>Spot</th><td>Up to 90%</td><td>Work that can be interrupted with two minutes' notice</td></tr>
+                        <tr><th>Dedicated Hosts</th><td>Varies</td><td>Software licenses tied to a physical server</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Scaling and load balancing</h3>
+                <p>Auto Scaling changes how many instances you run. A load balancer spreads traffic across them.</p>
+                <ul>
+                    <li><strong>Application Load Balancer:</strong> HTTP and HTTPS, for web apps</li>
+                    <li><strong>Network Load Balancer:</strong> TCP and UDP, for very high traffic and low latency</li>
+                    <li><strong>Gateway Load Balancer:</strong> for third-party firewalls and similar appliances</li>
+                </ul>
+
+                <h3>S3 storage classes</h3>
+                <div class="table wide"><table>
+                    <thead><tr><th>Class</th><th>Use it for</th><th>Time to get data</th></tr></thead>
+                    <tbody>
+                        <tr><th>Standard</th><td>Data you use often</td><td>Milliseconds</td></tr>
+                        <tr><th>Intelligent-Tiering</th><td>Access patterns you can't predict</td><td>Milliseconds, unless you turn on the archive tiers</td></tr>
+                        <tr><th>Standard-IA</th><td>About once a month</td><td>Milliseconds</td></tr>
+                        <tr><th>One Zone-IA</th><td>Data you could recreate. It's kept in one AZ.</td><td>Milliseconds</td></tr>
+                        <tr><th>Glacier Instant Retrieval</th><td>About once a quarter</td><td>Milliseconds</td></tr>
+                        <tr><th>Glacier Flexible Retrieval</th><td>About once a year</td><td>Minutes to 12 hours</td></tr>
+                        <tr><th>Glacier Deep Archive</th><td>Long-term records you rarely touch</td><td>12 to 48 hours</td></tr>
+                    </tbody>
+                </table></div>
+                <p>There's also S3 Express One Zone, for data that needs very fast, frequent access. Lifecycle rules move objects to cheaper classes as they age.</p>
+
+                <h3>Other storage</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>EBS</th><td>A hard drive for an EC2 instance. The data stays when the instance stops.</td></tr>
+                        <tr><th>Instance store</th><td>Very fast temporary disk. The data is lost when the instance stops.</td></tr>
+                        <tr><th>EFS</th><td>A shared file system that many Linux instances can use at once</td></tr>
+                        <tr><th>FSx</th><td>Managed file systems, including Windows File Server and Lustre</td></tr>
+                        <tr><th>Storage Gateway</th><td>Connects on-premises systems to AWS storage</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Databases</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>RDS</th><td>Managed SQL databases, such as MySQL, PostgreSQL, Oracle and SQL Server</td></tr>
+                        <tr><th>Aurora</th><td>An AWS-built database that works with MySQL and PostgreSQL, designed for higher performance</td></tr>
+                        <tr><th>DynamoDB</th><td>Serverless NoSQL with single-digit millisecond responses at any size</td></tr>
+                        <tr><th>Redshift</th><td>A data warehouse for analytics</td></tr>
+                        <tr><th>ElastiCache</th><td>An in-memory cache that takes load off a database</td></tr>
+                    </tbody>
+                </table></div>
+                <div class="mixup"><p><strong>Multi-AZ or read replica?</strong> Multi-AZ is there so the database survives a failure. Read replicas are there so it can handle more reads.</p></div>
+
+                <h3>Networking</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>VPC</th><td>Your own private network in AWS</td></tr>
+                        <tr><th>CloudFront</th><td>Caches content close to users</td></tr>
+                        <tr><th>Route 53</th><td>DNS, domain names and health checks</td></tr>
+                        <tr><th>Direct Connect</th><td>A dedicated private line to AWS. Consistent, but takes time to set up.</td></tr>
+                        <tr><th>VPN</th><td>An encrypted connection over the internet. Quick to set up.</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Connecting and running things</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>SQS</th><td>A queue. Messages wait until something picks them up.</td></tr>
+                        <tr><th>SNS</th><td>Sends one message to many subscribers right away</td></tr>
+                        <tr><th>EventBridge</th><td>Reacts to events and runs things on a schedule</td></tr>
+                        <tr><th>CloudWatch</th><td>Metrics, logs and alarms</td></tr>
+                        <tr><th>CloudFormation</th><td>Builds infrastructure from a template</td></tr>
+                        <tr><th>Systems Manager</th><td>Patches servers, runs commands on them and stores settings</td></tr>
+                    </tbody>
+                </table></div>
+                <div class="mixup"><p><strong>CloudWatch or CloudTrail?</strong> CloudWatch shows how things are performing. CloudTrail shows who did what.</p></div>
+
+                <h3>Analytics and AI</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>Athena</th><td>Run SQL directly on files in S3</td></tr>
+                        <tr><th>Kinesis</th><td>Streaming data in real time</td></tr>
+                        <tr><th>Glue</th><td>Prepare and move data (ETL)</td></tr>
+                        <tr><th>EMR</th><td>Big data processing with Spark and Hadoop</td></tr>
+                        <tr><th>SageMaker AI</th><td>Build and train your own ML models</td></tr>
+                        <tr><th>Rekognition</th><td>Images and video</td></tr>
+                        <tr><th>Transcribe, Polly</th><td>Speech to text, and text to speech</td></tr>
+                        <tr><th>Translate</th><td>One language to another</td></tr>
+                        <tr><th>Comprehend</th><td>Meaning and sentiment in text</td></tr>
+                        <tr><th>Lex</th><td>Chatbots</td></tr>
+                    </tbody>
+                </table></div>
+            </section>
+
+            <section id="billing">
+                <h2>4. Billing, pricing and support</h2>
+                <p class="weight">12% of the scored exam</p>
+
+                <h3>Three pricing ideas</h3>
+                <ul>
+                    <li><strong>Pay as you go.</strong> Like an electricity bill: use less, pay less.</li>
+                    <li><strong>Pay less when you commit.</strong> One or three years gets you a discount.</li>
+                    <li><strong>Pay less per unit as you use more.</strong> Services such as S3 have price tiers.</li>
+                </ul>
+
+                <h3>Data transfer</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>In from the internet</th><td>Free</td></tr>
+                        <tr><th>Out to the internet</th><td>Charged after the first 100 GB a month</td></tr>
+                        <tr><th>Between Regions</th><td>Charged</td></tr>
+                        <tr><th>Between AZs</th><td>Usually charged</td></tr>
+                        <tr><th>S3 to CloudFront</th><td>Free</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Free services and the Free Tier</h3>
+                <p>IAM, Organizations, Auto Scaling, CloudFormation and Elastic Beanstalk have no charge of their own for normal AWS use. You pay for what they create. A VPC is free too, but parts of it aren't, such as NAT gateways and public IPv4 addresses.</p>
+                <p>New customers get $100 in credits and can earn up to $100 more. On the free plan, the account lasts six months or until the credits run out. More than 30 services also have an always-free monthly allowance, including a million Lambda requests. If you see &ldquo;12 months free&rdquo; in other material, that's the older version.</p>
+
+                <h3>Billing tools</h3>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>Pricing Calculator</th><td>Estimate a cost before you build</td></tr>
+                        <tr><th>Cost Explorer</th><td>See and forecast spending on a chart</td></tr>
+                        <tr><th>Budgets</th><td>Get an alert when you pass, or are about to pass, an amount. It doesn't stop spending unless you set up an action.</td></tr>
+                        <tr><th>Cost Anomaly Detection</th><td>Uses ML to spot unusual spending</td></tr>
+                        <tr><th>Cost and Usage Report</th><td>The most detailed data, delivered to S3</td></tr>
+                        <tr><th>Cost allocation tags</th><td>Split costs by project, team or environment</td></tr>
+                        <tr><th>Consolidated billing</th><td>One bill for every account in an organization, with usage combined for volume discounts</td></tr>
+                    </tbody>
+                </table></div>
+
+                <h3>Support plans</h3>
+                <div class="table wide"><table>
+                    <thead><tr><th>Plan</th><th>Starts at</th><th>Fastest response</th><th>What stands out</th></tr></thead>
+                    <tbody>
+                        <tr><th>Basic</th><td>Free</td><td>No technical support</td><td>Account and billing help, some Trusted Advisor checks</td></tr>
+                        <tr><th>Business Support+</th><td>$29 a month per account</td><td>Under 30 minutes</td><td>24/7 support and all Trusted Advisor checks</td></tr>
+                        <tr><th>Enterprise</th><td>$5,000 a month</td><td>Under 15 minutes</td><td>A designated Technical Account Manager</td></tr>
+                        <tr><th>Unified Operations</th><td>$50,000 a month</td><td>Under 5 minutes</td><td>24/7 monitoring of your workloads and designated specialists</td></tr>
+                    </tbody>
+                </table></div>
+                <p>The response times are for the most critical cases. The older Developer, Business and Enterprise On-Ramp plans end on January 1, 2027, except in GovCloud, so other study material may still list them.</p>
+
+                <h3>Ways to spend less</h3>
+                <ul>
+                    <li><strong>Right-size.</strong> If an 8 vCPU, 32 GB server uses 20% of its CPU and 30% of its memory, a server half that size does the job for half the price.</li>
+                    <li><strong>Turn things off.</strong> A development server used 40 hours a week costs 76% less if it isn't running for the other 128.</li>
+                    <li><strong>Match the price to the work.</strong> Commit for the steady part, and use Spot for jobs that can be interrupted.</li>
+                    <li><strong>Clean up storage.</strong> Add lifecycle rules, and delete old snapshots and unattached volumes.</li>
+                </ul>
+            </section>
+
+            <section id="lookup">
+                <h2>Quick lookup</h2>
+                <p class="weight">If you need this, reach for that</p>
+                <div class="table"><table>
+                    <tbody>
+                        <tr><th>Run code without servers</th><td>Lambda</td></tr>
+                        <tr><th>Cheapest compute that can be interrupted</th><td>Spot Instances</td></tr>
+                        <tr><th>One file system for many instances</th><td>EFS</td></tr>
+                        <tr><th>Move old S3 files to cheaper storage</th><td>Lifecycle rules</td></tr>
+                        <tr><th>NoSQL at large scale</th><td>DynamoDB</td></tr>
+                        <tr><th>SQL on files in S3</th><td>Athena</td></tr>
+                        <tr><th>Let parts of an app work independently</th><td>SQS</td></tr>
+                        <tr><th>Let EC2 read from S3 safely</th><td>IAM role</td></tr>
+                        <tr><th>Find out who made a change</th><td>CloudTrail</td></tr>
+                        <tr><th>Find personal data in S3</th><td>Macie</td></tr>
+                        <tr><th>Block SQL injection</th><td>WAF</td></tr>
+                        <tr><th>Get AWS compliance reports</th><td>Artifact</td></tr>
+                        <tr><th>Estimate a cost before building</th><td>Pricing Calculator</td></tr>
+                        <tr><th>Get a warning before overspending</th><td>Budgets</td></tr>
+                    </tbody>
+                </table></div>
+            </section>
+
+            <section id="missing">
+                <h2>What's not here</h2>
+                <p>These are in the official exam guide but not in my notes, so study them separately:</p>
+                <ul>
+                    <li>The Cloud Adoption Framework, and bringing your own licenses</li>
+                    <li>Containers with ECS and EKS</li>
+                    <li>Database Migration Service, AWS Backup and Elastic Disaster Recovery</li>
+                    <li>Developer tools, WorkSpaces, Amplify, IoT Core, Connect and SES</li>
+                    <li>AWS Marketplace, AWS Partners, re:Post and Prescriptive Guidance</li>
+                </ul>
+                <p>Studying for the next one? See my <a href="/notes/ai-practitioner/">AI Practitioner notes</a>.</p>
+                <p>Found a mistake? Email me at <a href="mailto:mail@atulbhardwaj.com">mail@atulbhardwaj.com</a>.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer><a href="/">atulbhardwaj.com</a></footer>
+
+</body>
+</html>
