@@ -14,7 +14,7 @@
 
 ```bash
 $ whoami
-Atul Bhardwaj, Solutions Architect at AWS (from January 2027), based in Seattle, WA
+Atul Bhardwaj, Solutions Architect at AWS, based in Seattle, WA
 ```
 
 <br>
