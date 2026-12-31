@@ -23,10 +23,9 @@
     <meta name="twitter:description" content="Solutions Architect at AWS, based in Seattle. Projects, talks and how to reach me.">
     <meta name="twitter:image" content="https://atulbhardwaj.com/og-image.jpg?v=4">
 
-    <link rel="icon" href="favicon.ico" sizes="48x48">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="favicon-192.png?v=3" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1216,7 +1215,7 @@
                     <div class="project-content">
                         <h3>SUChatBot: Campus RAG Chatbot</h3>
                         <p class="project-date">May 2026</p>
-                        <p>Serverless Bedrock chatbot that answered questions for 5 campus departments. Using S3 Vectors instead of OpenSearch saved ~$350 a month.</p>
+                        <p>Serverless Bedrock chatbot that answered questions for 5 campus departments. Using S3 Vectors instead of OpenSearch saved about $350 a month.</p>
                         <div class="project-links">
                             <a href="https://github.com/4uatul/Seattleu-Campus-Services-Chatbot" class="project-link" target="_blank">GitHub &rarr;</a>
                         </div>
@@ -1368,7 +1367,7 @@
     <!-- FOOTER -->
     <footer>
         <div class="container">
-            <p><strong>Atul Bhardwaj</strong> · Solutions Architect at AWS</p>
+            <p><strong>Atul Bhardwaj</strong>, Solutions Architect at AWS</p>
         </div>
     </footer>
 
@@ -1385,12 +1384,6 @@
         // A little something for anyone poking around in devtools
         console.log('%chey, curious about the code?', 'font-size:15px; font-weight:700; color:#2563eb;');
         console.log('%cNo framework, no build step, just hand-written HTML/CSS/JS. Say hi: mail@atulbhardwaj.com', 'font-size:12px; color:#64748b;');
-
-        // Miss you already
-        const defaultTitle = document.title;
-        document.addEventListener('visibilitychange', () => {
-            document.title = document.hidden ? 'come back!' : defaultTitle;
-        });
 
         // Hamburger menu
         const hamburger = document.getElementById('hamburger');
